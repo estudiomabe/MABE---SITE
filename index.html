@@ -2222,6 +2222,26 @@
       .nav-logo { justify-self: center; }
       .nav-actions { justify-self: end; }
     }
+    /* CARRINHO NO CELULAR
+       As acoes (lua, PT/EN, carrinho) mediam 155 px e, somadas aos tracos e
+       ao logo, passavam da tela abaixo de ~363 px: em 320 e 360 px o carrinho
+       ficava cortado na borda. Ele perde o espaco reservado ao contador, que
+       vira selo sobre o icone, e ganha um alvo de toque invisivel de 44 px,
+       como o botao do tema. A grade de tres colunas continua: quando as acoes
+       nao cabem na coluna da direita, ela cresce e o logo sai do centro aos
+       poucos, sem salto. */
+    @media (max-width: 600px) {
+      .nav-cart-btn { position: relative; gap: 0; padding: 0.5rem 0.6rem; }
+      .nav-cart-btn::after { content: ''; position: absolute; inset: -5px; }
+      .cart-count { position: absolute; top: -7px; right: -7px; }
+    }
+    /* Em 320 px ainda faltavam alguns pixels: o logo desce de 137 para 115 px
+       de largura (o minimo do manual e 90) e os respiros entre as partes
+       encolhem */
+    @media (max-width: 360px) {
+      .nav-logo-img { height: 32px; }
+      .nav-inner { gap: 0.5rem; }
+    }
 
     /* Faixa de condicoes comerciais na pagina da peca */
     .peca-condicoes { border: 1px solid var(--border); background: var(--bg-dark); padding: 1.25rem 1.4rem 1.1rem; margin: 0 0 2rem; }
@@ -2336,6 +2356,7 @@
       <a href="/projetos-realizados" class="nav-menu-link link-projetos" hidden>Projetos Realizados</a>
       <a href="/para-arquitetos" class="nav-menu-link">Para Arquitetos</a>
       <a href="/contato" class="nav-menu-link">Contato</a>
+      <a href="/trabalhe-conosco" class="nav-menu-link">Trabalhe conosco</a>
     </div>
     <div class="nav-actions">
       <button class="nav-tema" type="button" onclick="alternarTema()" id="btnTema" aria-label="Ativar modo escuro" title="Ativar modo escuro" aria-pressed="false">
