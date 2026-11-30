@@ -66,6 +66,11 @@
   </url>
 
   <url>
+    <loc>https://www.estudiomabe.com.br/peca/estante-grajau</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.estudiomabe.com.br/peca/rack-urca</loc>
     <lastmod>2026-09-07</lastmod>
     <priority>0.6</priority>
@@ -140,6 +145,11 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://www.estudiomabe.com.br/en/peca/estante-grajau</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://www.estudiomabe.com.br/en/peca/rack-urca</loc>
     <lastmod>2026-09-24</lastmod>
@@ -221,6 +231,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.estudiomabe.com.br/projeto/estante-livros-grajau</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.estudiomabe.com.br/projeto/escrivaninha-bicama-tauari-humaita</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.7</priority>
@@ -233,6 +248,11 @@
   <url>
     <loc>https://www.estudiomabe.com.br/projeto/rack-peroba-jardim-botanico</loc>
     <lastmod>2026-10-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.estudiomabe.com.br/en/projeto/estante-livros-grajau</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
