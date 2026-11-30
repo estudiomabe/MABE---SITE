@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" id="metaRobots" content="index, follow" />
   <title>Estante Grajaú: Mobiliário em madeira maciça | Estúdio MABE</title>
-  <meta name="description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.470." />
+  <meta name="description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.220." />
 
 
 
@@ -243,7 +243,7 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://www.estudiomabe.com.br/peca/estante-grajau" />
   <meta property="og:title" content="Estante Grajaú" />
-  <meta property="og:description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.470." />
+  <meta property="og:description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.220." />
   <meta property="og:image" content="https://www.estudiomabe.com.br/images/og/peca-estante-grajau.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -252,7 +252,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Estante Grajaú" />
-  <meta name="twitter:description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.470." />
+  <meta name="twitter:description" content="Estante Grajaú: Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas. Peça autoral do Estúdio MABE, feita sob encomenda em madeira maciça certificada. R$ 4.220." />
   <meta name="twitter:image" content="https://www.estudiomabe.com.br/images/og/peca-estante-grajau.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=Poppins:wght@200;300&display=swap" rel="stylesheet" />
@@ -995,6 +995,34 @@
       .peca-spec { flex-direction: column; gap: 0.3rem; }
       .peca-spec dd { text-align: left; }
     }
+    /* SELETOR DE MADEIRA: bolinha com a cor da madeira e o nome ao lado.
+       A escolhida ganha borda de tinta; as outras, a borda fina da casa.
+       Alvo de toque de 44 px de altura no celular. */
+    .madeira-cor {
+      display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); flex-shrink: 0;
+    }
+    .peca-madeiras { margin-bottom: 2rem; }
+    .peca-madeiras-rotulo {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.9rem;
+    }
+    .peca-madeiras-opcoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .peca-madeira {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      min-height: 44px; padding: 0 1rem;
+      background: transparent; color: var(--ink-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      font-family: inherit; font-size: 0.86rem; font-weight: 300; cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .peca-madeira:hover { border-color: var(--muted); }
+    .peca-madeira.ativa { border-color: var(--ink); color: var(--ink); font-weight: 400; }
+    .peca-madeira .madeira-cor { width: 18px; height: 18px; }
+    .product-madeiras { display: flex; align-items: center; gap: 0.35rem; margin: -0.9rem 0 1.25rem; }
+    .product-madeiras-nomes { font-size: 0.75rem; color: var(--muted); margin-left: 0.35rem; }
+    .product-price-de { font-family: 'Inter', sans-serif; font-size: 0.7rem; letter-spacing: 0.04em; color: var(--muted); }
+    .cart-item-madeira { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
     .peca-preco {
       font-family: 'Cormorant Garamond', serif; font-size: 2.1rem;
       font-weight: 400; margin-bottom: 0.4rem;
@@ -3221,11 +3249,23 @@ window.addEventListener('scroll', () => {
 
 /* Products */
 const products = [
-  { id:17, name:'Estante Grajaú', category:'sala', price:4470,
+  { id:17, name:'Estante Grajaú', category:'sala', price:4220,
     bg:'#f4f3f1', accent:'#b8905a',
     mat:'Madeira maciça · Quatro prateleiras abertas · Armário de quatro portas',
     texto:'Uma estante para quem guarda histórias. Quatro prateleiras abertas mostram os livros de que você não abre mão, e o armário de quatro portas na base recolhe o que não precisa aparecer. As laterais sobem além da última prateleira e se fecham em moldura, e em cada par de portas um puxador redondo de madeira se parte ao meio e só fica inteiro quando elas se fecham. Feita sob encomenda, em madeira maciça, e pode ser ajustada à largura e à altura da sua parede.',
-    imgs:['/images/estante-grajau-1.webp','/images/estante-grajau-2.webp'] },
+    imgs:['/images/estante-grajau-1.webp','/images/estante-grajau-2.webp'],
+    /* MADEIRAS: a primeira e a das fotos e do preco acima, e abre selecionada.
+       As fotos das outras sao as mesmas imagens com a cor da madeira trocada
+       em canvas, a partir de pecas reais do estudio: o timboril da mesa de
+       trabalho em cedrinho e timboril e o tauari da mesa de cabeceira de duas
+       gavetas. cor e a bolinha do seletor, tirada da media dessas fotos.
+       Fica depois de price e imgs de proposito: os geradores de paginas e de
+       cartoes leem o primeiro price e o primeiro imgs de cada peca. */
+    madeiras:[
+      { nome:'Freijó',   cor:'#a56f46', price:4220, imgs:['/images/estante-grajau-1.webp','/images/estante-grajau-2.webp'] },
+      { nome:'Timboril', cor:'#60361c', price:3870, imgs:['/images/estante-grajau-1-timboril.webp','/images/estante-grajau-2-timboril.webp'] },
+      { nome:'Tauari',   cor:'#b58b57', price:3990, imgs:['/images/estante-grajau-1-tauari.webp','/images/estante-grajau-2-tauari.webp'] }
+    ] },
   { id:16, name:'Bicama Gávea', category:'quarto', price:4200,
     bg:'#1a1612', accent:'#b8905a',
     mat:'Tauari maciço · Medidas: 198×97×55 cm · Cama auxiliar sob o estrado',
@@ -3774,14 +3814,18 @@ function carregarSelecao() {
     return lista.map(i => {
       const atual = i && allItems.find(x => x.id === i.id);
       if (!atual) return null;
-      return { ...atual, type: TIPOS_DE_ITEM.includes(i.type) ? i.type : 'product' };
+      /* a madeira volta pelo indice; o preco dela sai do catalogo de hoje */
+      const madeira = Number.isInteger(i.m) ? i.m : 0;
+      return { ...naMadeira(atual, madeira), type: TIPOS_DE_ITEM.includes(i.type) ? i.type : 'product' };
     }).filter(Boolean);
   } catch (e) { return []; }
 }
 
 function salvarSelecao() {
   /* guarda o minimo; o resto se busca no catalogo na proxima visita */
-  const enxuto = cart.map(p => ({ id: p.id, type: p.type }));
+  const enxuto = cart.map(p => Number.isInteger(p.madeiraIdx)
+    ? { id: p.id, type: p.type, m: p.madeiraIdx }
+    : { id: p.id, type: p.type });
   try { localStorage.setItem(CHAVE_SELECAO, JSON.stringify(enxuto)); } catch (e) {}
 }
 
@@ -3845,11 +3889,12 @@ function renderProducts() {
         <p class="product-category">${p.category}</p>
         <h3 class="product-name"><a href="/peca/${slugify(p.name)}">${p.name}</a></h3>
         <p class="product-material">${p.mat}</p>
+        ${p.madeiras ? `<p class="product-madeiras">${p.madeiras.map(m => `<span class="madeira-cor" style="background:${m.cor}"></span>`).join('')}<span class="product-madeiras-nomes">${p.madeiras.map(m => m.nome).join(' · ')}</span></p>` : ''}
         <div class="product-footer">
-          <span class="product-price">${fmt(p.price)}</span>
+          <span class="product-price">${temPrecosDiferentes(p) ? '<span class="product-price-de">A partir de</span> ' : ''}${fmt(precoMinimo(p))}</span>
           <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id},'product')">+ Selecionar</button>
         </div>
-        <a class="product-quote" data-evento="peca_catalogo" data-peca="${p.name}" data-valor="${p.price}" onclick="event.stopPropagation()" href="https://wa.me/5521990291331?text=${encodeURIComponent('Olá! Tenho interesse na peça ' + p.name + ', que vi no site por ' + fmt(p.price) + '. Queria saber o prazo e se dá para adaptar a medida.')}" target="_blank" rel="noopener">Solicitar orçamento via WhatsApp <span class="product-quote-arrow">→</span></a>
+        <a class="product-quote" data-evento="peca_catalogo" data-peca="${p.name}" data-valor="${precoMinimo(p)}" onclick="event.stopPropagation()" href="https://wa.me/5521990291331?text=${encodeURIComponent('Olá! Tenho interesse na peça ' + p.name + ', que vi no site ' + (temPrecosDiferentes(p) ? 'a partir de ' : 'por ') + fmt(precoMinimo(p)) + '. Queria saber o prazo e se dá para adaptar a medida.')}" target="_blank" rel="noopener">Solicitar orçamento via WhatsApp <span class="product-quote-arrow">→</span></a>
       </div>
     </div>`).join('');
 }
@@ -3954,11 +3999,26 @@ function filterProducts(cat, btn) {
 
 const allItems = [...products, ...decors, ...petProducts];
 
-function addToCart(id, type) {
-  const item = allItems.find(x=>x.id===id);
+/* Peca com variacoes de madeira: devolve a peca com o preco e as fotos da
+   madeira i. Sem variacoes, devolve a propria peca. */
+function naMadeira(p, i) {
+  if (!p.madeiras || !p.madeiras.length) return p;
+  const idx = p.madeiras[i] ? i : 0;
+  const m = p.madeiras[idx];
+  return { ...p, price: m.price, imgs: m.imgs, madeira: m.nome, madeiraIdx: idx };
+}
+function precoMinimo(p) {
+  return p.madeiras && p.madeiras.length ? Math.min(...p.madeiras.map(m => m.price)) : p.price;
+}
+function temPrecosDiferentes(p) {
+  return !!(p.madeiras && new Set(p.madeiras.map(m => m.price)).size > 1);
+}
+
+function addToCart(id, type, madeira) {
+  const item = naMadeira(allItems.find(x=>x.id===id), madeira || 0);
   cart.push({...item, type});
   updateCartUI();
-  showToast(`"${item.name}" adicionada à seleção`);
+  showToast(`"${item.name}${item.madeira ? ' em ' + item.madeira.toLowerCase() : ''}" adicionada à seleção`);
 }
 
 function removeFromCart(i) { cart.splice(i,1); updateCartUI(); }
@@ -3981,11 +4041,12 @@ function updateCartUI() {
       </div>
       <div class="cart-item-info">
         <p class="cart-item-name">${p.name}</p>
+        ${p.madeira ? `<p class="cart-item-madeira">${p.madeira}</p>` : ''}
         <p class="cart-item-price">${fmt(p.price)}</p>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
     </div>`).join('');
-  const lines = cart.map(p => `• ${p.name} – ${fmt(p.price)}`).join('\n');
+  const lines = cart.map(p => `• ${p.name}${p.madeira ? ' em ' + p.madeira.toLowerCase() : ''} – ${fmt(p.price)}`).join('\n');
   const msg = `Olá! Tenho interesse nestas peças do Estúdio MABE:\n\n${lines}\n\nValor estimado: ${fmt(total)}\n\nQueria saber o prazo e a entrega para [bairro].`;
   document.getElementById('whatsappOrder').dataset.valor = total;
   document.getElementById('whatsappOrder').href = `https://wa.me/5521990291331?text=${encodeURIComponent(msg)}`;
@@ -4402,8 +4463,22 @@ function relacionadas(p) {
       </div>
     </div>`;
 }
-function renderPeca(p) {
-  const fotos = fotosDe(p);
+/* Peca aberta e madeira escolhida: o seletor de madeira redesenha a pagina
+   com a variacao nova (fotos, preco, ficha e mensagem do WhatsApp) */
+let pecaAberta = null;
+function escolherMadeira(i) {
+  if (!pecaAberta) return;
+  renderPeca(pecaAberta, i);
+  requestAnimationFrame(() => applyReveal());
+  const botao = document.querySelector(`.peca-madeira[data-i="${i}"]`);
+  if (botao) botao.focus({ preventScroll: true });
+}
+
+function renderPeca(peca, madeira) {
+  pecaAberta = peca;
+  const v = naMadeira(peca, madeira || 0);
+  const p = v;
+  const fotos = fotosDe(v);
   const setas = fotos.length > 1
     ? `<button class="peca-seta peca-seta-ant" onclick="navegarFoto(-1)" aria-label="Foto anterior">
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -4432,7 +4507,14 @@ function renderPeca(p) {
   }).filter(Boolean);
   const descricao = p.texto || partes.filter(parte => !/^Medidas?:/i.test(parte)).join(' · ');
 
-  const msg = encodeURIComponent(`Olá! Tenho interesse na peça ${p.name}${p.tipo === 'pet' ? ' (Linha Pet)' : ''}, que vi no site por ${fmt(p.price)}. Queria saber o prazo e se dá para adaptar a medida.`);
+  const msg = encodeURIComponent(`Olá! Tenho interesse na peça ${p.name}${v.madeira ? ' em ' + v.madeira.toLowerCase() : ''}${p.tipo === 'pet' ? ' (Linha Pet)' : ''}, que vi no site por ${fmt(p.price)}. Queria saber o prazo e se dá para adaptar a medida.`);
+  const seletor = peca.madeiras && peca.madeiras.length > 1 ? `
+        <div class="peca-madeiras">
+          <p class="peca-madeiras-rotulo">Escolha a madeira</p>
+          <div class="peca-madeiras-opcoes" role="group" aria-label="Madeira">
+            ${peca.madeiras.map((m, i) => `<button type="button" class="peca-madeira${i === v.madeiraIdx ? ' ativa' : ''}" data-i="${i}" aria-pressed="${i === v.madeiraIdx}" onclick="escolherMadeira(${i})"><span class="madeira-cor" style="background:${m.cor}"></span><span class="peca-madeira-nome">${m.nome}</span></button>`).join('')}
+          </div>
+        </div>` : '';
 
   fotosAtuais = fotos; fotoAtual = 0;
   document.getElementById('pecaConteudo').innerHTML = `
@@ -4447,14 +4529,15 @@ function renderPeca(p) {
         <dl class="peca-specs">
           ${specs.map(s => `<div class="peca-spec"><dt>${s.rotulo}</dt><dd>${s.valor}</dd></div>`).join('')}
           <div class="peca-spec"><dt>Feito sob encomenda</dt><dd>Prazo estimado na conversa</dd></div>
-          <div class="peca-spec"><dt>Madeira</dt><dd>Certificada, origem rastreável</dd></div>
+          <div class="peca-spec"><dt>Madeira</dt><dd>${v.madeira || 'Certificada, origem rastreável'}</dd></div>
         </dl>
+        ${seletor}
         <p class="peca-preco">${fmt(p.price)}</p>
         <p class="peca-preco-nota">Valor de referência. Cada peça é ajustada ao seu espaço</p>
         ${faixaCondicoes()}
         <div class="peca-acoes">
           <a class="btn-primary" data-evento="peca_pagina" data-peca="${p.name}" data-valor="${p.price}" href="https://wa.me/5521990291331?text=${msg}" target="_blank" rel="noopener">Solicitar orçamento</a>
-          <button class="btn-ghost" onclick="addToCart(${p.id},'${p.tipo}')">+ Adicionar à seleção</button>
+          <button class="btn-ghost" onclick="addToCart(${p.id},'${p.tipo}',${v.madeiraIdx || 0})">+ Adicionar à seleção</button>
         </div>
       </div>
     </div>
@@ -4904,6 +4987,24 @@ function dadosDaPeca(p, url) {
   };
   /* Sem foto real não declaramos imagem: o Google exige que ela seja da peça */
   if (fotos.length) produto.image = fotos;
+  /* Com variacoes de madeira de precos diferentes, a oferta vira uma faixa
+     (do menor ao maior); com preco unico, continua sendo uma oferta so */
+  if (p.madeiras && p.madeiras.length) {
+    produto.material = p.madeiras.map(m => m.nome).join(', ');
+    if (temPrecosDiferentes(p)) {
+      const precos = p.madeiras.map(m => m.price);
+      produto.offers = {
+        '@type': 'AggregateOffer',
+        url: SITE + url,
+        lowPrice: Math.min(...precos),
+        highPrice: Math.max(...precos),
+        offerCount: precos.length,
+        priceCurrency: 'BRL',
+        availability: 'https://schema.org/InStock',
+        seller: { '@id': SITE + '/#negocio' }
+      };
+    }
+  }
 
   escreverDadosEstruturados({
     '@context': 'https://schema.org',
@@ -5177,13 +5278,17 @@ abrirProjeto = function (slug, semHistorico) {
 };
 
 const addToCartSemMedicao = addToCart;
-addToCart = function (id, type) {
-  addToCartSemMedicao(id, type);
-  const item = allItems.find(x => x.id === id);
-  if (!item) return;
+addToCart = function (id, type, madeira) {
+  /* o terceiro argumento e a madeira escolhida; sem repassa-lo, a peca
+     entrava na selecao sempre na primeira madeira */
+  addToCartSemMedicao(id, type, madeira);
+  const base = allItems.find(x => x.id === id);
+  if (!base) return;
+  const item = naMadeira(base, madeira || 0);
   mabeEvento('add_to_cart', {
     currency: 'BRL', value: item.price,
-    items: [{ item_id: String(item.id), item_name: item.name, price: item.price }]
+    items: [{ item_id: String(item.id), item_name: item.name, price: item.price,
+              ...(item.madeira ? { item_variant: item.madeira } : {}) }]
   });
 };
 
