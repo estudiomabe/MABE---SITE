@@ -3285,9 +3285,9 @@ const products = [
    exemplos, estao guardadas em _arquivo/itens-decorativos.txt */
 const decors = [];
 
-const petProducts = [
-  { id:205, name:'Casa Dada',          price:1520, bg:'#2a2018', accent:'#c9a876', desc:'Madeira maciça, abertura circular ampla, acabamento em óleo', imgs:['/images/casa-dada-1.webp','/images/casa-dada-2.webp'] }
-];
+/* Linha Pet vazia: a Casa Dada saiu em 02/12/2026 e esta guardada, com o
+   jeito de voltar, em _arquivo/linha-pet.txt */
+const petProducts = [];
 
 /* PROJETOS REALIZADOS
    Cada trabalho concluido entra aqui, sempre no topo (mais recente
@@ -3974,7 +3974,21 @@ function renderDecors() {
 }
 
 function renderPetProducts() {
-  document.getElementById('petGrid').innerHTML = petProducts.map(d=>`
+  const grade = document.getElementById('petGrid');
+  window.MABE_TEM_PET = petProducts.length > 0;
+  /* com a lista vazia, o aviso de "novas pecas" do topo da pagina fala de
+     pecas que nao existem: some, e o aviso de "em breve" entra no lugar */
+  const aviso = document.querySelector('#page-pet .aviso-novidades');
+  if (aviso) aviso.hidden = !petProducts.length;
+  if (!petProducts.length) {
+    grade.innerHTML = `
+      <div class="projetos-vazio">
+        <p>As primeiras peças autorais da Linha Pet estão sendo desenhadas e elaboradas no estúdio para compor o nosso portfólio. Em breve elas aparecem aqui.</p>
+        <a class="btn-primary" href="/mobiliario">Ver mobiliário</a>
+      </div>`;
+    return;
+  }
+  grade.innerHTML = petProducts.map(d=>`
     <div class="decor-card" data-rota="/peca/${slugify(d.name)}">
       <div class="decor-img" style="background:${d.bg}" data-fotos='${JSON.stringify(fotosDe(d))}' data-i="0">${decorThumb(d)}${setasCard(d)}</div>
       <div class="decor-info">
@@ -4974,7 +4988,7 @@ function marcarIdiomaNoBotao() {
 /*
    DADOS ESTRUTURADOS POR PÁGINA
    Alimentam o resumo que o Google mostra na pesquisa:
-   · trilha  → exibe "estudiomabe.com.br › Linha Pet › Casa Dada"
+   · trilha  → exibe "estudiomabe.com.br › Mobiliário › Rack Urca"
                no lugar do endereço cru
    · produto → permite exibir preço e foto da peça no resultado
    O bloco fixo do negócio continua no <head>; este aqui é reescrito
@@ -5086,7 +5100,8 @@ function atualizarMeta(id) {
   /* pagina sem nenhuma peca nao pede indexacao: 51 palavras e um aviso de
      "em breve" nao sustentam um endereco no indice, e pagina magra pesa
      contra o dominio inteiro. Volta sozinha quando a primeira peca entrar. */
-  marcarIndexacao(!(id === 'decorativos' && window.MABE_TEM_DECORATIVOS === false));
+  marcarIndexacao(!((id === 'decorativos' && window.MABE_TEM_DECORATIVOS === false) ||
+                    (id === 'pet' && window.MABE_TEM_PET === false)));
 }
 
 /* Executa a troca de pagina dentro de uma transicao, quando o navegador

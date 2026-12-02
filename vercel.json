@@ -15,6 +15,16 @@
       "source": "/peca/criado-botafogo",
       "destination": "/peca/mesa-de-cabeceira-botafogo",
       "permanent": true
+    },
+    {
+      "source": "/peca/casa-dada",
+      "destination": "/linha-pet",
+      "permanent": false
+    },
+    {
+      "source": "/en/peca/casa-dada",
+      "destination": "/en/pet-line",
+      "permanent": false
     }
   ],
   "rewrites": [
