@@ -574,7 +574,12 @@
       padding: 7rem 8vw 5rem;
     }
 
-    /* FAIXA DO MARQUEE (largura total, abaixo do hero) */
+    /* FAIXA DE PROJETOS DA HOME
+       Blocos em retrato que passam devagar; o que chega ao centro da tela
+       fica no tamanho cheio e os outros diminuem conforme se afastam. O
+       movimento e a escala vem de animarFaixa(), quadro a quadro.
+       Cantos arredondados aqui sao excecao ao manual (cantos retos),
+       pedida pelo Mateus em 02/12/2026: vale so para esta faixa. */
     .strip-heading {
       text-align: center;
       font-size: 0.62rem; font-weight: 500;
@@ -582,14 +587,8 @@
       color: var(--muted); padding: 0 0 1.75rem;
       background: var(--bg);
     }
-    .hero-strip {
-      position: relative;
-      height: clamp(280px, 42vh, 430px);
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-dark);
-    }
+    .hero-strip { position: relative; overflow: hidden; padding: 1rem 0 2.5rem; }
+    .hero-strip:has(.hero-img-placeholder) { height: 300px; background: var(--bg-dark); }
     .hero-img-placeholder {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
@@ -604,46 +603,42 @@
       object-fit: cover; display: block;
     }
 
-    /* HERO: FAIXA DE FOTOS MOBILIÁRIO (MARQUEE) */
-    .hero-marquee {
-      position: absolute; inset: 0; overflow: hidden;
-    }
     .hero-marquee-track {
-      display: flex; height: 100%; width: max-content;
-      animation: heroMarqueeScroll 46s linear infinite;
+      display: flex; align-items: center; gap: 1.5rem;
+      width: max-content; padding: 0 0.75rem; will-change: transform;
     }
-    .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
     .hero-marquee-item {
-      display: block; text-decoration: none; color: inherit;
-      position: relative; flex: 0 0 auto;
-      width: 360px; height: 100%;
-      border-right: 1px solid var(--border);
-      overflow: hidden;
+      display: block; flex: 0 0 auto; width: 300px;
+      text-decoration: none; color: inherit;
+      transform: scale(0.82); transform-origin: center center; will-change: transform;
     }
-    .hero-marquee-item img {
+    .hero-marquee-foto {
+      aspect-ratio: 4 / 5; overflow: hidden;
+      border-radius: 18px; background: var(--bg-dark);
+    }
+    .hero-marquee-foto img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
     }
-    .hero-marquee-item:hover img { transform: scale(1.04); }
-    .hero-marquee-caption {
-      position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1.5rem;
-      opacity: 0; transition: opacity 0.35s cubic-bezier(0.16,1,0.3,1);
-      background: linear-gradient(transparent 45%, rgba(17,17,16,0.6));
+    .hero-marquee-item:hover .hero-marquee-foto img { transform: scale(1.04); }
+    .hero-marquee-legenda {
+      padding: 0.9rem 0.25rem 0; line-height: 1.5;
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
     }
-    .hero-marquee-item:hover .hero-marquee-caption { opacity: 1; }
-    .hero-marquee-caption span {
-      font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 500;
-      letter-spacing: 0.1em; text-transform: uppercase; color: #f5f3ee;
-      /* titulo de projeto e longo: tres linhas bastam e o resto vira reticencia */
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-      overflow: hidden; line-height: 1.35;
+    .hero-marquee-legenda b {
+      display: block; margin-top: 0.15rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400;
+      letter-spacing: 0; text-transform: none; color: var(--ink);
     }
-    @keyframes heroMarqueeScroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
+    @media (max-width: 600px) {
+      .hero-marquee-track { gap: 1rem; }
+      .hero-marquee-item { width: 220px; }
     }
+    /* sem movimento: a faixa vira uma fila parada, que se arrasta com o dedo */
     @media (prefers-reduced-motion: reduce) {
-      .hero-marquee-track { animation: none; }
+      .hero-strip { overflow-x: auto; }
+      .hero-marquee-item { transform: none; }
     }
 
     /* SEÇÃO CINEMATOGRÁFICA (estúdio) */
@@ -712,7 +707,6 @@
     @media (max-width: 900px) {
       .hero { min-height: 0; }
       .hero-text { padding: 5rem 8vw 3.5rem; }
-      .hero-strip { height: 300px; }
     }
 
     .btn-primary {
@@ -3305,11 +3299,14 @@ const petProducts = [
 const IDIOMA = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'pt';
 let DICIONARIO = null;
 
-/* Fotos em retrato 4:5 (o quadro da secao e 4:5; outras proporcoes sao cortadas). */
+/* Fotos em retrato 4:5 (o quadro da secao e 4:5; outras proporcoes sao cortadas).
+   faixa: [bairro, nome curto] que aparecem embaixo do bloco na faixa da home.
+   Bairro vazio deixa so o nome; sem faixa, o bloco usa o titulo inteiro. */
 const trabalhos = [
   {
     slug: 'estante-livros-grajau',
     titulo: 'Estante para livros em madeira maciça, para Andrew Gantt',
+    faixa: ['Grajaú', 'Estante para livros'],
     servico: 'Estante em madeira maciça, com quatro prateleiras abertas, armário de quatro portas na base e puxadores redondos partidos ao meio',
     descricao: 'Livros pedem mais do que espaço: pedem lugar. Na casa de Andrew, no Grajaú, no Rio de Janeiro, esse lugar é uma estante desenhada do pé ao topo para apoiar, guardar e mostrar. As laterais sobem além da última prateleira e se fecham em moldura, um gesto que deixa leve o alto da peça. Nas quatro prateleiras abertas ficam, à vista e ao alcance da mão, os romances que fizeram suspirar, as biografias que inspiraram, os livros de arte folheados sem pressa e os de viagem, que guardam cada país já visitado. Embaixo, o armário de quatro portas recolhe o que não precisa aparecer, e em cada par um puxador redondo de madeira se parte ao meio: ele só fica inteiro quando as portas se fecham. Os pés abertos tiram o peso do chão. Madeira, que um dia foi árvore, segurando papel, que um dia também foi.',
     data: '2026-11-29',
@@ -3320,6 +3317,7 @@ const trabalhos = [
   {
     slug: 'escrivaninha-bicama-tauari-humaita',
     titulo: 'Escrivaninha e bicama em tauari, para Joana Carvalho',
+    faixa: ['Humaitá', 'Escrivaninha e bicama'],
     servico: 'Bicama em tauari maciço, com cama auxiliar que desliza sob o estrado e nicho branco na ponta, e escrivaninha com tampo branco e gavetas em tauari',
     descricao: 'Antes mesmo de existir, este quarto no Humaitá, no Rio de Janeiro, já tinha dona: a pequena Laura. Para ela desenhamos duas peças em tauari maciço, escolhido pelo tom claro, que traz luz a um ambiente onde as janelas e o piso já são de madeira escura. A bicama guarda sob o estrado uma segunda cama, que desliza para fora quando alguém vem dormir e volta para baixo na manhã seguinte, e na ponta um nicho branco deixa ao alcance da mão o livro da noite. Na escrivaninha, o tampo branco espera as primeiras letras, os desenhos e as histórias que ela ainda vai inventar. No dia da entrega, o pai da Laura passou a mão pela cama mais de uma vez, e é para esse toque que o acabamento existe. Peças feitas para durar mais que a infância e, um dia, virar saudade.',
     data: '2026-11-25',
@@ -3332,6 +3330,7 @@ const trabalhos = [
   {
     slug: 'mesa-cedrinho-timboril-jardim-botanico',
     titulo: 'Mesa de trabalho em cedrinho e timboril',
+    faixa: ['Jardim Botânico', 'Mesa de trabalho'],
     servico: 'Mesa de trabalho de três metros em cedrinho e timboril, com duas gavetas centrais e pés com portas e molduras trabalhadas à mão',
     descricao: 'Esta mesa nasceu de uma conversa. A cliente queria espaço de sobra para trabalhar em casa sem dar as costas para a vista, que é o melhor da casa, e a resposta foram três metros de tampo, com 65 centímetros de profundidade, voltados para o verde do Jardim Botânico. No centro, duas gavetas com puxador cava e os veios em continuidade, de uma frente para a outra, deixam o desenho correr sem interrupção. Os pés receberam molduras trabalhadas à mão, que dão ritmo ao volume e mostram o tempo de bancada que a peça pediu. E há um detalhe que as fotos não revelam: cada pé tem uma porta e guarda o que ela quiser manter por perto, longe dos olhos.',
     data: '2026-10-14',
@@ -3343,6 +3342,7 @@ const trabalhos = [
   {
     slug: 'rack-peroba-jardim-botanico',
     titulo: 'Rack suspenso em peroba do campo, para Stella',
+    faixa: ['Jardim Botânico', 'Rack suspenso'],
     servico: 'Rack suspenso em folhas naturais de peroba do campo, com acabamento em cera de abelha, portas com abertura ao toque e extremidade curva',
     descricao: 'Um móvel que toca o chão divide a sala em duas. Este não toca: fica suspenso na parede, e o piso corre inteiro por baixo dele, sem interrupção. As folhas são de peroba do campo, naturais, escolhidas para que o desenho da madeira atravesse as portas sem emenda à vista, como se a peça tivesse saído de um bloco só. Não há puxador em lugar nenhum: a porta abre ao toque, e nada quebra a superfície. O acabamento é em cera de abelha, que não forma película por cima da madeira: a mão encosta e encontra o próprio material, com a maciez que só a cera deixa. E onde a maioria dos racks termina numa quina, este faz uma curva e segue a parede, abraçando o ambiente em vez de cortá-lo.',
     data: '2026-09-12',
@@ -3354,6 +3354,7 @@ const trabalhos = [
   {
     slug: 'cama-tauari-gavea',
     titulo: 'Cama em tauari maciço, para Marcos Zisman',
+    faixa: ['Gávea', 'Cama em tauari'],
     servico: 'Bicama em tauari maciço, com cama auxiliar sob o estrado e puxadores escavados na própria madeira',
     descricao: 'Numa cama encostada na parede, o espaço que mais vale é o que fica embaixo. Esta foi feita inteira em tauari maciço, e sob o estrado guarda uma segunda cama, que sai quando o quarto precisa receber mais alguém e volta para baixo quando a visita vai embora. As frentes dispensam ferragem à vista: um círculo escavado na própria madeira recebe o dedo, e o veio claro atravessa a peça sem nada que o interrompa. As quinas foram arredondadas à mão, porque esta é uma peça que o corpo encontra no escuro, antes dos olhos. O tauari chegou claro e assim ficou, com acabamento que protege sem esconder: contra o azul da parede e o taco espinha de peixe, é a madeira que serena o quarto.',
     data: '2026-09-21',
@@ -3364,6 +3365,7 @@ const trabalhos = [
   {
     slug: 'rack-escrivaninha-freijo-urca',
     titulo: 'Rack e escrivaninha suspensos em freijó, para Clarissa Xavier',
+    faixa: ['Urca', 'Rack e escrivaninha'],
     servico: 'Rack suspenso e escrivaninha flutuante com baú, em folha natural de freijó',
     descricao: 'Para a casa de Clarissa, na Urca, desenhamos duas peças presas direto na parede, que flutuam acima do piso e deixam os ambientes mais leves. Na sala, o rack tem portas laterais para guardar o que não precisa ficar à vista, nicho central para os aparelhos e puxadores redondos em ipê maciço, que trazem o contraste escuro. A escrivaninha esconde um baú sob o tampo, que se abre sobre dobradiças, e tem passa-fios embutido para manter a mesa livre de cabos.',
     data: '2026-09',
@@ -3376,6 +3378,7 @@ const trabalhos = [
   {
     slug: 'mesa-cabeceira-tauari',
     titulo: 'Mesa de cabeceira em tauari, para Glória Dantas',
+    faixa: ['', 'Mesa de cabeceira'],
     servico: 'Mesa de cabeceira com duas gavetas e prateleira ripada, em tauari maciço',
     descricao: 'Linhas retas e proporções enxutas, pensadas para acompanhar a cama sem pesar no quarto. As gavetas dispensam puxador: o recorte na própria frente faz esse papel. Embaixo, a prateleira ripada deixa a peça leve e mostra os encaixes da estrutura, com o veio claro e uniforme do tauari à vista.',
     data: '2026-09',
@@ -3387,6 +3390,7 @@ const trabalhos = [
   {
     slug: 'mesa-cabeceira-tauari-palha',
     titulo: 'Mesa de cabeceira em tauari com palha indiana, para Danilo',
+    faixa: ['', 'Mesa de cabeceira com palha'],
     servico: 'Mesa de cabeceira em tauari maciço, com uma gaveta, acabamento em goma-laca e prateleira em palha indiana',
     descricao: 'Danilo acompanha o estúdio de perto, e as escolhas que definem esta peça foram dele: uma gaveta só e, embaixo, uma prateleira em palha indiana, porque ele valoriza o trabalho feito à mão. A mesa de cabeceira foi feita em tauari maciço, com as arestas suavizadas para o corpo encontrar só curvas, e a gaveta abre por um rasgo escavado na própria frente, sem puxador para enganchar no lençol. O acabamento é em goma-laca, aplicada em camadas finas como se fazia nas peças antigas: realça o veio e deixa um brilho macio, que a luz da manhã revela aos poucos. A palha trançada alivia o peso da peça e deixa o ar passar.',
     data: '2025-09-18',
@@ -3396,6 +3400,7 @@ const trabalhos = [
   {
     slug: 'banco-meditacao-seiza',
     titulo: 'Banco de meditação em madeira maciça, para Tales',
+    faixa: ['Grajaú', 'Banco de meditação'],
     servico: 'Banco para meditação na postura seiza, em madeira maciça com acabamento em verniz a óleo',
     descricao: 'Tales medita e pratica ioga no Grajaú, e conhece bem o momento em que o corpo interrompe a prática antes da mente: o joelho reclama, o pé adormece, a sessão acaba. O banco existe para adiar esse momento. Na postura seiza, ele recebe o peso que antes caía sobre os tornozelos, deixa as pernas descansarem embaixo do assento e a coluna se alinhar sozinha, sem esforço. Fizemos a peça em madeira maciça, com as laterais inclinadas no ângulo que sustenta sem escorregar, todas as quinas arredondadas à mão, onde a perna encosta, e acabamento em verniz a óleo, que protege sem tirar o toque da madeira.',
     data: '2026-01-11',
@@ -3404,6 +3409,7 @@ const trabalhos = [
   {
     slug: 'gaveteiro-cedrinho-meia-cana',
     titulo: 'Gaveteiro em cedrinho maciço, para Kamile Seiva',
+    faixa: ['', 'Gaveteiro em meia-cana'],
     servico: 'Gaveteiro embutido em cedrinho maciço, com frentes em meia-cana e corrediças ocultas',
     descricao: 'Numa casa inteira forrada de madeira, qualquer peça nova corre o risco de soar como remendo. O gaveteiro foi desenhado para pertencer: as frentes em meia-cana de cedrinho maciço quebram a luz em listras verticais, conversam com os frisos das paredes e preenchem o nicho como se sempre tivessem estado ali, sob o tampo de pedra clara. As corrediças são ocultas, sem nenhuma ferragem à vista, para que a gaveta corra macia e a madeira apareça inteira. Os puxadores foram escolhidos com a arquiteta Kamile Seiva, para repetir o metal envelhecido que a casa já trazia.',
     data: '2026-08',
@@ -3414,6 +3420,7 @@ const trabalhos = [
   {
     slug: 'mesa-estudio-musical-cumaru',
     titulo: 'Mesa para estúdio musical feita em cumaru com tampo em mármore, cliente Kamile Seiva.',
+    faixa: ['', 'Mesa para estúdio musical'],
     servico: 'Móvel sob medida para estúdio musical em casa, em cumaru maciço com tampo de mármore',
     descricao: 'Desenhado pelo Estúdio MABE em conversa com a arquiteta Kamile Seiva, o móvel foi pensado para o estúdio musical que o marido dela mantém em casa. O corpo é de cumaru maciço, madeira densa e de tom quente, e o tampo de mármore dá a superfície firme e fresca que os equipamentos pedem. As gavetas abrem por um furo redondo feito na própria frente, sem puxador aparente, e as faces ripadas seguem o mesmo desenho sóbrio da bancada, que fica de frente para o verde da janela.',
     data: '2026-08-11',
@@ -3840,7 +3847,7 @@ function renderHeroMarquee() {
   /* Projetos realizados, do mais recente para o mais antigo, cada um com
      a sua foto de capa. Desenho tecnico fica de fora: a faixa e vitrine. */
   const comFoto = projetosPorData()
-    .map(t => ({ slug: t.slug, titulo: t.titulo, capa: fotosDe(t).find(f => !/\.svg$/i.test(f)) }))
+    .map(t => ({ slug: t.slug, titulo: t.titulo, faixa: t.faixa, capa: fotosDe(t).find(f => !/\.svg$/i.test(f)) }))
     .filter(t => t.capa);
   if (comFoto.length === 0) {
     track.parentElement.innerHTML = `
@@ -3854,17 +3861,54 @@ function renderHeroMarquee() {
       </div>`;
     return;
   }
-  /* Duplica a sequência para o loop ficar contínuo (translateX -50%) */
-  const loopItems = [...comFoto, ...comFoto];
-  track.innerHTML = loopItems.map(t => `
-    <a class="hero-marquee-item" href="${urlDoProjeto(t.slug)}">
-      <img src="${t.capa}" alt="${t.titulo}" loading="lazy">
-      <div class="hero-marquee-caption"><span>${t.titulo}</span></div>
-    </a>`).join('');
+  /* Duplica a sequência para o loop ficar contínuo. A segunda cópia é só
+     visual: fica fora do leitor de tela e da navegação por teclado. */
+  const bloco = (t, copia) => `
+    <a class="hero-marquee-item" href="${urlDoProjeto(t.slug)}"${copia ? ' aria-hidden="true" tabindex="-1"' : ''}>
+      <div class="hero-marquee-foto"><img src="${t.capa}" alt="${t.titulo}" loading="lazy"></div>
+      <p class="hero-marquee-legenda">${t.faixa ? (t.faixa[0] || '&nbsp;') + '<b>' + t.faixa[1] + '</b>' : '&nbsp;<b>' + t.titulo + '</b>'}</p>
+    </a>`;
+  track.innerHTML = comFoto.map(t => bloco(t, false)).join('') + comFoto.map(t => bloco(t, true)).join('');
+  animarFaixa(comFoto.length);
+}
 
-  /* Mantem a velocidade constante independente de quantos projetos
-     existem: cada quadro leva o mesmo tempo para atravessar a tela. */
-  track.style.animationDuration = (comFoto.length * 15.3).toFixed(1) + 's';
+/* Move a faixa e ajusta o tamanho de cada bloco pela distância ao centro
+   da tela: no centro, tamanho cheio; nas pontas, ESCALA_MIN. A posição
+   vem de offsetLeft, que não muda com transform, então ler e escrever no
+   mesmo quadro não força o navegador a refazer o layout. Para quando a
+   faixa sai da tela, quando o mouse está em cima e com movimento reduzido. */
+let faixaAnimada = false;
+function animarFaixa(n) {
+  const faixa = document.getElementById('heroMarquee');
+  const track = document.getElementById('heroMarqueeTrack');
+  if (!faixa || !track || faixaAnimada) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  faixaAnimada = true;
+  const ESCALA_MIN = 0.82, VELOCIDADE = 26;   /* px por segundo */
+  const itens = [...track.children];
+  let x = 0, antes = null, parada = false, visivel = false;
+  faixa.addEventListener('mouseenter', () => { parada = true; });
+  faixa.addEventListener('mouseleave', () => { parada = false; });
+  new IntersectionObserver(e => { visivel = e[0].isIntersecting; }).observe(faixa);
+  function quadro(t) {
+    const dt = antes === null ? 0 : Math.min((t - antes) / 1000, 0.1);
+    antes = t;
+    if (visivel && itens.length > n) {
+      const periodo = itens[n].offsetLeft - itens[0].offsetLeft;
+      if (!parada) { x -= VELOCIDADE * dt; if (-x >= periodo) x += periodo; }
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      const largura = faixa.clientWidth, centro = largura / 2;
+      const alcance = Math.max(centro, 320);
+      for (const el of itens) {
+        const meio = x + el.offsetLeft + el.offsetWidth / 2;
+        const f = Math.max(0, 1 - Math.abs(meio - centro) / alcance);
+        const s = ESCALA_MIN + (1 - ESCALA_MIN) * (1 - Math.cos(Math.PI * f)) / 2;
+        el.style.transform = 'scale(' + s.toFixed(4) + ')';
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
 }
 
 /* Esconde os filtros de ambientes que ainda nao tem nenhuma peca,
