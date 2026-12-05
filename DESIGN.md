@@ -95,8 +95,8 @@ Títulos de página e de seção já estão em Poppins (pedido do Mateus em 12/1
 
 ## 5. Layout e componentes
 
-- **Cantos retos.** Sem `border-radius`, exceto em círculo de verdade: avatar, contador do carrinho, botão do WhatsApp. Exceções decididas pelo Mateus: os blocos da faixa "Projetos recentes" na home (raio de 18 px, 02/12/2026) e os botões de escolher a madeira na página da peça, em forma de pílula. Fora disso, nada arredonda. **[vale]**
-- **Sombra só onde algo flutua de verdade**: menu fixo ao rolar, submenu, aviso de cookies, botão do WhatsApp. Nunca como decoração em cartão. **[vale]**
+- **Cantos retos.** Sem `border-radius`, exceto em círculo de verdade: avatar, contador do carrinho, botão do WhatsApp. Exceções decididas pelo Mateus: as fotos e a folha do Rack Urca nas cenas da home (raio de 18 px; 14 px nas fotos do anel de projetos, 10 px no celular, 05/12/2026; antes valia para a faixa "Projetos recentes", que saiu) e os botões de escolher a madeira na página da peça, em forma de pílula. Fora disso, nada arredonda. **[vale]**
+- **Sombra só onde algo flutua de verdade**: menu fixo ao rolar, submenu, aviso de cookies, botão do WhatsApp, e as fotos do anel de projetos da home, que giram umas por cima das outras. Nunca como decoração em cartão. **[vale]**
 - **Botões.** Principal: fundo `--ink`, texto `--bg`. Secundário: transparente com borda `--border`. Os dois com o mesmo tamanho e a mesma tipografia. O texto do botão diz o que acontece: "Conversar sobre estas peças", não "Enviar". **[vale]**
 - **Pontos de quebra**: 900 px e 600 px. Toda mudança visual é conferida em **320, 375 e 1280 px**, sem rolagem lateral.
 - **Numeração 01, 02, 03 só para sequência real**, como etapas de um processo. **[site]** **[vale]**: os benefícios de Para Arquitetos deixaram de ser numerados em 12/10/2026.
@@ -125,6 +125,7 @@ Títulos de página e de seção já estão em Poppins (pedido do Mateus em 12/1
 O manual ainda não tem padrão de vídeo. Até ter, vale isto:
 
 - **Um momento de movimento por página.** Uma entrada orquestrada vale mais que efeitos espalhados. Movimento que responde a uma ação (abrir, expandir, confirmar) é bem-vindo.
+- **Exceção: a home em cenas** (decisão do Mateus, 05/12/2026, referência andrew.cards). A home inteira é o momento de movimento: cada cena fica presa na tela enquanto a rolagem conta a história (frase que sai do desfoque, fundo que escurece no manifesto, o Rack Urca que se desenha e vira foto, a foto do processo que cresce, o anel dos projetos). Tudo segue a rolagem; só a primeira frase e o fio de "role a página" andam sozinhos. As outras páginas seguem a regra de um momento só.
 - **Quem pede menos movimento vê a imagem parada.** O site já respeita `prefers-reduced-motion` em 14 pontos. **[vale]** Todo movimento novo faz o mesmo.
 - **Vídeo**: hospedado no próprio site (a política de segurança só aceita arquivos do próprio domínio), sem som, com `playsinline`, imagem de capa para enquanto carrega, e versão própria para celular.
 - **A filmagem segue as regras da fotografia**: luz lateral, câmera fixa, parede lisa.

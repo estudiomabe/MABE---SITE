@@ -2321,6 +2321,227 @@
         max-width: 100%; overflow-wrap: anywhere;
       }
     }
+  
+    /* HOME EM CENAS (05/12/2026)
+       Cenas presas na tela enquanto a pagina rola. O fundo da home e o
+       #hcFundo, fixo atras de tudo: o script escurece a cor dele (e a do
+       menu junto) no manifesto e no fechamento. Os textos usam as
+       variaveis do tema, entao a home acompanha o modo escuro. */
+    #hcFundo { display: none; position: fixed; inset: 0; z-index: -1; background: var(--bg); pointer-events: none; }
+    body:has(#page-home.active) #hcFundo { display: block; }
+    html.home-cenas #hcFundo { display: block; }
+    /* a primeira cena comeca no alto da tela, por baixo do menu, como as outras */
+    body:has(#page-home.active) .nav-spacer { display: none; }
+    html.home-cenas .nav-spacer { display: none; }
+    /* o menu vira uma faixa da cor do fundo: sem fio nem sombra entre os dois */
+    html.home-cenas nav { border-bottom-color: transparent; }
+    html.home-cenas nav.scrolled { box-shadow: none; }
+    /* o menu troca de claro para escuro de uma vez, no meio do escurecimento:
+       pintado no tom do meio, os links ficariam sem contraste */
+    html.home-cenas nav { transition: background-color 0.35s ease, box-shadow 0.3s ease; }
+    /* no manifesto e no fechamento o menu escurece junto com o fundo
+       (no tema escuro ele ja e claro sobre escuro) */
+    html.home-escura:not([data-tema="escuro"]) nav {
+      --bg: var(--tinta-fixa); --ink: var(--papel-fixo); --ink-soft: var(--papel-fixo);
+      --muted: var(--muted-claro); --border: #3a3833;
+    }
+    html.home-escura:not([data-tema="escuro"]) .nav-logo-img { filter: invert(1); }
+
+    #page-home .hc-cena { position: relative; }
+    #page-home .hc-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+    #page-home .hc-rotulo {
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+    #page-home .hc-escura { color: var(--papel-fixo); }
+    #page-home .hc-escura .hc-rotulo { color: var(--muted-claro); }
+    #page-home .hc-pl { display: inline-block; }
+    #page-home .hc-botao, #page-home .hc-botao-sec {
+      display: inline-block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; text-decoration: none; padding: 1rem 1.6rem; min-height: 44px;
+    }
+    #page-home .hc-botao { background: var(--ink); color: var(--bg); }
+    #page-home .hc-botao-sec { border: 1px solid var(--border); color: inherit; }
+    #page-home .hc-centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+
+    /* 1. ABERTURA */
+    #page-home .hc-a-titulo {
+      position: absolute; left: 50%; top: 50%; width: min(92vw, 15ch); margin: 0;
+      font-family: 'Poppins', sans-serif; font-weight: 200; letter-spacing: -0.025em;
+      font-size: clamp(2.7rem, 7.4vw, 7.8rem); line-height: 1.02; text-align: center; color: var(--ink);
+      transform: translate(-50%, -54%);
+    }
+    #page-home .hc-a-rotulo { position: absolute; left: 0; right: 0; top: max(19vh, calc(var(--hc-nav, 82px) + 1rem)); text-align: center; }
+    #page-home .hc-a-frases { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(88vw, 780px); text-align: center; }
+    #page-home .hc-a-f1 {
+      font-family: 'Poppins', sans-serif; font-weight: 300; letter-spacing: -0.01em;
+      font-size: clamp(1.55rem, 3.6vw, 3.3rem); line-height: 1.18; color: var(--ink);
+    }
+    #page-home .hc-a-f2 {
+      margin: 2rem auto 0; max-width: 34ch;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+      line-height: 1.45; color: var(--ink-soft);
+    }
+    #page-home .hc-a-dica { position: absolute; left: 0; right: 0; bottom: 5vh; text-align: center; }
+    #page-home .hc-a-dica i {
+      display: block; width: 1px; height: 38px; margin: 0.8rem auto 0; background: var(--muted);
+      transform-origin: top; animation: hcDica 2.2s ease-in-out infinite;
+    }
+    @keyframes hcDica {
+      0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* 2. MANIFESTO */
+    #page-home .hc-m-caixa { width: min(88vw, 980px); }
+    #page-home .hc-m-caixa .hc-rotulo { margin-bottom: 2.2rem; }
+    #page-home .hc-m-texto {
+      margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+      font-size: clamp(1.9rem, 4.4vw, 4.3rem); line-height: 1.22;
+    }
+    #page-home .hc-m-link {
+      display: inline-block; margin-top: 2.6rem; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; text-decoration: none; color: inherit;
+      border-bottom: 1px solid var(--gold); padding: 1rem 0 0.55rem; min-height: 44px;
+    }
+
+    /* 3. PECA EM DESTAQUE */
+    #page-home .hc-p-cabeca { position: absolute; left: 0; right: 0; top: max(14vh, calc(var(--hc-nav, 82px) + 0.75rem)); text-align: center; }
+    #page-home .hc-p-titulo {
+      margin: 1rem 0 0; font-family: 'Poppins', sans-serif; font-weight: 200; letter-spacing: -0.025em;
+      font-size: clamp(2.4rem, min(7vw, 11vh), 7.2rem); line-height: 1; color: var(--ink);
+    }
+    /* posicao e largura vem de montarPeca(): sempre abaixo do nome */
+    #page-home .hc-p-figura { position: absolute; left: 50%; top: 56%; width: min(70vw, 960px); margin: 0; }
+    /* a folha tem a cor do fundo da foto do rack, para os dois se fundirem */
+    #page-home .hc-p-folha { background: #f2f1f2; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    #page-home .hc-p-folha svg { display: block; width: 100%; height: auto; }
+    #page-home .hc-p-folha .hc-tr { fill: none; stroke: #2a2724; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    #page-home .hc-p-folha .hc-tr.hc-veio { stroke: #8c7350; stroke-width: 0.9; }
+    #page-home .hc-p-folha .hc-tr.hc-cota { stroke: #9a7b45; stroke-width: 0.9; }
+    #page-home .hc-p-folha .hc-cota-txt { font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; fill: #5e5b57; }
+    #page-home .hc-p-lados { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-top: 1.6rem; }
+    #page-home .hc-p-lados p { max-width: 30ch; color: var(--ink-soft); }
+    #page-home .hc-p-medida {
+      font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 1.3rem; letter-spacing: -0.01em;
+      text-align: right; margin-bottom: 1rem; max-width: none !important; color: var(--ink) !important;
+    }
+    #page-home .hc-p-dir { text-align: right; }
+
+    /* 4. PROCESSO: A FOTO QUE CRESCE */
+    #page-home .hc-s-cabeca { position: absolute; left: 0; right: 0; top: max(13vh, calc(var(--hc-nav, 82px) + 0.75rem)); text-align: center; z-index: 3; }
+    #page-home .hc-s-titulo {
+      margin: 1rem 0 0.9rem; font-family: 'Poppins', sans-serif; font-weight: 200; letter-spacing: -0.025em;
+      font-size: clamp(2.5rem, 6.4vw, 6.6rem); line-height: 1; color: var(--ink);
+    }
+    #page-home .hc-s-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--ink-soft); }
+    #page-home .hc-s-foto { position: absolute; max-width: none; object-fit: cover; border-radius: 18px; will-change: left, top, width, height; }
+    #page-home .hc-s-legenda {
+      position: absolute; left: 4vw; top: calc(var(--hc-nav, 82px) + 8px); z-index: 4; background: var(--bg); color: var(--ink);
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.55rem 0.8rem;
+    }
+    #page-home .hc-s-etapas {
+      /* a direita deixa o lugar do botao do WhatsApp, que fica por cima */
+      list-style: none; margin: 0; padding: 0; position: absolute; left: 4vw; right: max(4vw, 112px); bottom: 4.5vh; z-index: 4;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    #page-home .hc-s-etapa { background: var(--bg); padding: 1.4rem 1.4rem 1.5rem; }
+    #page-home .hc-s-num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--muted); line-height: 1; }
+    #page-home .hc-s-etapa h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.3rem; margin: 0.6rem 0 0.45rem; color: var(--ink); }
+    #page-home .hc-s-etapa p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.55; }
+
+    /* 5. ANEL DE PROJETOS
+       No meio, o projeto da vez em tamanho grande; os outros giram menores
+       em volta, por tras dele. Cantos arredondados e sombra: decisao do
+       Mateus para as fotos das cenas da home (DESIGN.md, secao 5). */
+    #page-home .hc-r-cena { position: absolute; inset: 0; }
+    #page-home .hc-r-anel { position: absolute; left: 50%; top: 56%; }
+    #page-home .hc-r-item {
+      position: absolute; left: 0; top: 0; display: block; background: var(--bg-dark);
+      border-radius: 14px; overflow: hidden; text-decoration: none;
+      box-shadow: 0 18px 40px -22px rgba(17, 17, 16, 0.45);
+    }
+    #page-home .hc-r-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #page-home .hc-r-centro { position: absolute; left: 0; right: 0; top: calc(var(--hc-nav, 82px) + 16px); padding: 0 6vw; text-align: center; z-index: 2; pointer-events: none; }
+    #page-home .hc-r-titulo {
+      margin: 0.55rem 0 0.4rem; font-family: 'Poppins', sans-serif; font-weight: 200; letter-spacing: -0.025em;
+      font-size: clamp(1.7rem, min(3.1vw, 5.4vh), 3rem); line-height: 1.05; color: var(--ink);
+    }
+    #page-home .hc-r-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.08rem; color: var(--ink-soft); margin: 0 auto; }
+    /* pe numa linha so: legenda do projeto da vez e o link para todos */
+    #page-home .hc-r-pe {
+      position: absolute; left: 0; right: 0; bottom: 3.2vh; z-index: 3; padding: 0 5vw;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 2.2rem; row-gap: 0.4rem;
+    }
+    #page-home .hc-r-legenda { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); min-height: 1.2em; }
+    #page-home .hc-r-legenda b { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    #page-home .hc-r-ver {
+      display: inline-block; min-height: 44px;
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ink);
+      border-bottom: 1px solid var(--border); padding: 1rem 0 0.55rem;
+    }
+
+    /* 6. FECHAMENTO: escuro, emenda no rodape */
+    #page-home .hc-final {
+      min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 8vw 6rem;
+    }
+    #page-home .hc-f-titulo {
+      margin: 0; font-family: 'Poppins', sans-serif; font-weight: 200; letter-spacing: -0.025em;
+      font-size: clamp(2.6rem, 7vw, 7rem); line-height: 1.02; max-width: 12ch;
+    }
+    #page-home .hc-f-aside { margin-top: 1.4rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--muted-claro); }
+    #page-home .hc-f-acoes { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2.8rem; }
+    #page-home .hc-final .hc-botao { background: var(--papel-fixo); color: var(--tinta-fixa); }
+    #page-home .hc-final .hc-botao-sec { border-color: rgba(232, 230, 225, 0.35); color: var(--papel-fixo); }
+
+    /* CELULAR */
+    @media (max-width: 700px) {
+      #page-home .hc-a-rotulo { top: max(16vh, calc(var(--hc-nav, 82px) + 1rem)); }
+      #page-home .hc-p-cabeca { top: max(15vh, calc(var(--hc-nav, 82px) + 0.75rem)); }
+      #page-home .hc-p-figura { width: 92vw; top: 52%; }
+      #page-home .hc-p-lados { flex-direction: column; gap: 0.8rem; }
+      #page-home .hc-p-dir, #page-home .hc-p-medida { text-align: left; }
+      #page-home .hc-s-cabeca { top: max(15vh, calc(var(--hc-nav, 82px) + 0.75rem)); }
+      #page-home .hc-s-legenda { left: 5vw; top: calc(var(--hc-nav, 82px) + 4px); }
+      /* o botao do WhatsApp encolhe para o canto, como nas paginas de
+         texto, e o pe das cenas sobe acima dele: nada de texto coberto */
+      body:has(#page-home.active) .whatsapp-fab {
+        width: 44px; height: 44px; bottom: 0.75rem; right: 0.75rem;
+        box-shadow: 0 4px 16px rgba(37,211,102,0.25);
+      }
+      body:has(#page-home.active) .whatsapp-fab svg { width: 22px; height: 22px; }
+      #page-home .hc-s-etapas { display: block; left: 5vw; right: 5vw; bottom: 64px; height: 11.5rem; }
+      #page-home .hc-s-etapa { position: absolute; left: 0; right: 0; bottom: 0; }
+      #page-home .hc-r-pe { bottom: 64px; }
+      #page-home .hc-r-centro { top: calc(var(--hc-nav, 82px) + 12px); }
+      #page-home .hc-r-anel { top: 54%; }
+      #page-home .hc-r-item { border-radius: 10px; }
+      #page-home .hc-r-titulo { font-size: clamp(2rem, 9vw, 2.6rem); }
+    }
+
+    /* QUEM PEDE MENOS MOVIMENTO: cada cena ocupa uma tela, ja no estado final */
+    #page-home.hc-parado .hc-cena { height: auto !important; }
+    #page-home.hc-parado .hc-palco { position: relative; }
+    #page-home.hc-parado .hc-escura { background: var(--tinta-fixa); }
+    /* abertura e processo empilhados, sem nada por cima da foto */
+    #page-home.hc-parado #hc-abertura .hc-palco,
+    #page-home.hc-parado #hc-processo .hc-palco {
+      height: auto; min-height: 100vh; min-height: 100svh; overflow: visible;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+      padding: calc(var(--hc-nav, 82px) + 2rem) 6vw 3.5rem;
+    }
+    #page-home.hc-parado .hc-a-rotulo, #page-home.hc-parado .hc-a-titulo, #page-home.hc-parado .hc-a-frases,
+    #page-home.hc-parado .hc-s-cabeca, #page-home.hc-parado .hc-s-legenda, #page-home.hc-parado .hc-s-etapas,
+    #page-home.hc-parado .hc-s-foto, #page-home.hc-parado .hc-s-etapa {
+      position: static; transform: none; left: auto; right: auto; top: auto; bottom: auto;
+    }
+    #page-home.hc-parado .hc-a-dica, #page-home.hc-parado .hc-s-esq, #page-home.hc-parado .hc-s-dir { display: none; }
+    #page-home.hc-parado .hc-s-centro { width: min(100%, 440px); height: auto; aspect-ratio: 4 / 5; }
+    #page-home.hc-parado .hc-s-legenda { margin-top: -1.2rem; }
+    #page-home.hc-parado .hc-s-etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); width: 100%; height: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      #page-home .hc-a-dica i { animation: none; transform: none; }
+    }
   </style>
 <script>
   /* Le a escolha de tema antes de qualquer pintura, para quem ja escolheu o
@@ -2400,125 +2621,131 @@
   </div>
 </nav>
 <div class="nav-spacer"></div>
+<div id="hcFundo" aria-hidden="true"></div>
 
 <!--
      PAGE: HOME
  -->
 <div id="page-home" class="page active">
 
-  <!-- HERO split: texto à esquerda, imagem à direita -->
-  <section class="hero">
+  <!-- HOME EM CENAS (05/12/2026, pedido do Mateus, referencia andrew.cards)
+       Cada cena fica presa na tela enquanto a rolagem conta a historia:
+       palavras que saem do desfoque, o fundo que escurece no manifesto,
+       o Rack Urca que se desenha e vira foto, a foto do processo que cresce
+       ate tomar a tela e o anel dos projetos realizados. A altura de cada
+       cena (data-telas, em telas) e o movimento vem do script "HOME EM
+       CENAS", no fim do arquivo. Quem pede menos movimento ve cada cena
+       parada, ja no estado final. -->
 
-    <!-- Texto centralizado -->
-    <div class="hero-text">
-      <!-- Os &nbsp; prendem cada termo: no celular a linha so quebra nos
-           pontos medios, nunca no meio de "madeira maciça". A chave do
-           en.json guarda os mesmos espacos presos, senao a traducao
-           procura por uma chave que nao existe e a linha fica em
-           portugues no site em ingles. -->
-      <p class="hero-overline hero-overline">Design Autoral Brasileiro · Madeira&nbsp;maciça · Rio&nbsp;de&nbsp;Janeiro · Feito&nbsp;a&nbsp;mão</p>
-      <h1 class="hero-title">
-        <span class="line"><span class="line-inner">Design que dialoga com o <em>seu ambiente.</em></span></span>
-      </h1>
-      <div class="hero-divider"></div>
-      <p class="hero-subtitle">Cada peça nasce de uma conversa entre o artesão e a madeira. O resultado não é um móvel: é uma decisão sobre como você quer viver.</p>
-      <p class="hero-sub2">Madeira certificada · Trabalhos manuais · Design autoral</p>
-      <div class="hero-actions">
-        <a href="/mobiliario" class="btn-primary" style="cursor:pointer">Explorar mobiliário</a>
-        <a href="/contato" class="btn-ghost" style="cursor:pointer">Iniciar projeto</a>
+  <!-- 1. ABERTURA -->
+  <section class="hc-cena" id="hc-abertura" data-telas="2.6">
+    <div class="hc-palco">
+      <p class="hc-rotulo hc-a-rotulo">Design autoral brasileiro · Rio de Janeiro</p>
+      <h1 class="hc-a-titulo" data-palavras>Design que dialoga com o seu ambiente.</h1>
+      <div class="hc-a-frases">
+        <p class="hc-a-f1" data-palavras>Cada peça nasce de uma conversa entre o artesão e a madeira.</p>
+        <p class="hc-a-f2" data-palavras>O resultado não é um móvel: é uma decisão sobre como você quer viver.</p>
       </div>
-    </div>
-
-  </section>
-
-  <!-- FAIXA DO MARQUEE: fotos dos produtos em largura total -->
-  <p class="strip-heading">Projetos recentes</p>
-  <section class="hero-strip" aria-label="Peças do estúdio">
-    <div class="hero-marquee" id="heroMarquee">
-      <div class="hero-marquee-track" id="heroMarqueeTrack"></div>
+      <p class="hc-rotulo hc-a-dica" aria-hidden="true">Role a página<i></i></p>
     </div>
   </section>
 
-  <!-- MANIFESTO -->
-  <div class="manifesto">
-    <div>
-      <span class="manifesto-label"><span class="section-num">(01)</span>Sobre o Estúdio</span>
-      <div class="manifesto-num" style="background:none;font-size:0;line-height:0;"><img src="/images/logo-manifesto.png" alt="estúdio mabe." width="400" height="400" loading="lazy" style="width:150px;height:auto;display:block;opacity:0.85;" /></div>
-    </div>
-    <div>
-      <p class="manifesto-text">"Acreditamos que permanência é um ato de respeito: com o espaço, com quem o habita e com as mãos que o criaram."</p>
-      <p class="manifesto-body">O Estúdio MABE nasce da convicção de que um móvel de verdade não se escolhe apenas pelo olho. Escolhe-se pelo toque da madeira, pela espessura do silêncio que ele traz a um ambiente, pela sensação de que aquela peça sempre esteve ali, esperando pelo espaço certo. Trabalhamos com madeira certificada de origem rastreável, técnicas de marcenaria transmitidas de geração em geração e um processo que começa, invariavelmente, pela escuta.</p>
-    </div>
-  </div>
-
-  <!-- FILME DO ESTÚDIO -->
-  <section class="cinema">
-    <div class="cinema-scrim"></div>
-    <div class="cinema-content">
-      <p class="cinema-overline"><span class="section-num">(02)</span>O estúdio em movimento</p>
-      <h2 class="cinema-title">A madeira,<br>em seu tempo.</h2>
-      <p class="cinema-sub">Do corte à última demão de óleo, cada gesto tem um porquê.</p>
-      <a href="/sobre" class="btn-ghost" style="cursor:pointer">Conheça o estúdio</a>
-    </div>
-  </section>
-
-  <!-- PROCESSO -->
-  <section class="processo">
-    <p class="section-overline"><span class="section-num">(03)</span>Como trabalhamos</p>
-    <h2 class="section-title secao-grande">Do silêncio à forma</h2>
-    <p class="section-sub">Um processo que respeita o tempo de cada criação <span class="aside-note">(nenhuma etapa se apressa)</span></p>
-    <div class="processo-grid">
-      <div class="processo-step">
-        <div class="processo-num">01</div>
-        <h4>A escuta</h4>
-        <p>Antes de qualquer risco no papel, ouvimos. O espaço, a luz, a forma como você vive. Um bom projeto começa sempre por uma conversa honesta.</p>
-      </div>
-      <div class="processo-step">
-        <div class="processo-num">02</div>
-        <h4>O projeto</h4>
-        <p>Cada peça é desenhada do zero, com visita técnica gratuita e renderização 3D para que você veja e aprove cada detalhe antes que a madeira seja tocada.</p>
-      </div>
-      <div class="processo-step">
-        <div class="processo-num">03</div>
-        <h4>O fazer</h4>
-        <p>Artesãos experientes trabalham a madeira com as mãos. Sem atalhos. Cada encaixe é verificado, cada superfície, apalpada.</p>
-      </div>
-      <div class="processo-step">
-        <div class="processo-num">04</div>
-        <h4>A entrega</h4>
-        <p>A peça chega ao seu espaço com instalação inclusa. Não entregamos um móvel. Entregamos um lugar para viver.</p>
+  <!-- 2. MANIFESTO -->
+  <section class="hc-cena hc-escura" id="hc-manifesto" data-telas="2.4">
+    <div class="hc-palco">
+      <div class="hc-centro hc-m-caixa">
+        <p class="hc-rotulo">(01) Sobre o estúdio</p>
+        <blockquote class="hc-m-texto" data-palavras>"Acreditamos que permanência é um ato de respeito: com o espaço, com quem o habita e com as mãos que o criaram."</blockquote>
+        <a class="hc-m-link" href="/sobre">Conheça o estúdio</a>
       </div>
     </div>
   </section>
 
-  <!-- PROJETOS REALIZADOS (preenchida por renderTrabalhos; some se a lista estiver vazia) -->
-  <section class="projetos-home" id="projetosHome" hidden>
-    <p class="section-overline"><span class="section-num">(04)</span>Projetos Realizados</p>
-    <h2 class="section-title secao-grande">Trabalhos que já saíram do estúdio</h2>
-    <p class="section-sub">Cada um feito para uma casa, uma rotina e uma pessoa</p>
-    <div class="projetos-home-lista" id="projetosHomeLista" tabindex="0"
-         role="group" aria-roledescription="carrossel"
-         aria-label="Projetos realizados, use as setas do teclado para passar"
-         onkeydown="tecladoProjetos(event)"></div>
-    <div class="projetos-nav" id="projetosNav" hidden></div>
-    <div class="projetos-home-rodape" id="projetosHomeRodape">
-      <a href="/projetos-realizados" class="btn-ghost">Explorar mais projetos realizados</a>
+  <!-- 3. PECA EM DESTAQUE: o desenho tecnico se faz e vira foto -->
+  <section class="hc-cena" id="hc-peca" data-telas="3.4">
+    <div class="hc-palco">
+      <div class="hc-p-cabeca">
+        <p class="hc-rotulo">Peça do catálogo</p>
+        <h2 class="hc-p-titulo" data-palavras>Rack Urca</h2>
+      </div>
+      <figure class="hc-p-figura">
+        <div class="hc-p-folha">
+          <svg viewBox="40 398 820 214" role="img" aria-label="Desenho técnico do Rack Urca, com 220 cm de largura e 38 cm de altura">
+            <image class="hc-foto" href="/images/rack-urca-hd.webp" x="0" y="0" width="900" height="1125" opacity="0"/>
+            <g>
+              <path class="hc-tr hc-cota" pathLength="1" data-t=".03 .11" d="M50 583 H850"/>
+              <path class="hc-tr hc-cota" pathLength="1" data-t=".06 .15" d="M77 432 V412 M817 432 V412 M77 420 H817"/>
+              <path class="hc-tr hc-cota" pathLength="1" data-t=".10 .18" d="M826 440 H846 M826 566 H846 M838 440 V566"/>
+              <text class="hc-cota-txt" data-t=".15 .20" x="447" y="414" text-anchor="middle" opacity="0">220 CM</text>
+              <text class="hc-cota-txt" data-t=".17 .22" x="851" y="506" text-anchor="middle" opacity="0" transform="rotate(-90 851 503)">38 CM</text>
+              <path class="hc-tr" pathLength="1" data-t=".27 .37" d="M77 453 V440 H817 V453 Z"/>
+              <path class="hc-tr" pathLength="1" data-t=".30 .40" d="M77 453 V566 H817 V453"/>
+              <path class="hc-tr" pathLength="1" data-t=".34 .42" d="M82 456 H299 V562 H82 Z M192 456 V562"/>
+              <path class="hc-tr" pathLength="1" data-t=".37 .45" d="M302 456 H588 V562 H302 Z M302 501 H588 M302 512 H588"/>
+              <path class="hc-tr" pathLength="1" data-t=".40 .48" d="M591 456 H811 V562 H591 Z M701 456 V562"/>
+              <path class="hc-tr" pathLength="1" data-t=".52 .60" d="M181.5 515 A12.5 12.5 0 1 0 206.5 515 A12.5 12.5 0 1 0 181.5 515 M691.5 515 A12.5 12.5 0 1 0 716.5 515 A12.5 12.5 0 1 0 691.5 515"/>
+              <path class="hc-tr" pathLength="1" data-t=".55 .62" d="M153 566 L150 581 H157 L161 566 M733 566 L737 581 H744 L742 566"/>
+              <path class="hc-tr hc-veio" pathLength="1" data-t=".58 .70" d="M104 462 C116 488 98 522 110 556 M150 462 C160 494 142 526 154 556 M226 462 C236 490 218 520 232 556 M268 462 C278 494 262 528 272 556"/>
+              <path class="hc-tr hc-veio" pathLength="1" data-t=".61 .73" d="M618 462 C628 490 612 522 624 556 M664 462 C674 494 656 526 668 556 M736 462 C746 490 728 520 742 556 M782 462 C792 494 776 528 786 556"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hc-p-lados">
+          <p class="hc-p-esq">Folhas de freijó e puxadores em madeira maciça de ipê. Feito sob encomenda e ajustado ao seu espaço.</p>
+          <div class="hc-p-dir">
+            <p class="hc-p-medida">220 × 38 × 35 cm</p>
+            <a class="hc-botao" href="/peca/rack-urca" id="hcVerPeca">Ver a peça</a>
+          </div>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <!-- FAIXA TIPOGRÁFICA -->
-  <section class="text-marquee" aria-hidden="true">
-    <div class="text-marquee-track" id="textMarqueeTrack">
-      <span>Madeira maciça · <em>Design autoral</em> · Feito à mão · <em>Rio de Janeiro</em> · </span>
+  <!-- 4. PROCESSO: a foto cresce ate tomar a tela -->
+  <section class="hc-cena" id="hc-processo" data-telas="4.4">
+    <div class="hc-palco">
+      <div class="hc-s-cabeca">
+        <p class="hc-rotulo">(02) Como trabalhamos</p>
+        <h2 class="hc-s-titulo">Do silêncio à forma</h2>
+        <p class="hc-s-sub">Um processo que respeita o tempo de cada criação</p>
+      </div>
+      <img class="hc-s-foto hc-s-esq" src="/images/trabalho-mesa-cedrinho-timboril-2.webp" alt="" width="924" height="1155" loading="lazy">
+      <img class="hc-s-foto hc-s-centro" src="/images/trabalho-mesa-cedrinho-timboril-1.webp" alt="Mesa de trabalho em cedrinho e timboril, de frente para o jardim" width="924" height="1155" loading="lazy">
+      <img class="hc-s-foto hc-s-dir" src="/images/trabalho-mesa-cedrinho-timboril-3.webp" alt="" width="924" height="1155" loading="lazy">
+      <p class="hc-s-legenda">Mesa de trabalho · Jardim Botânico</p>
+      <ol class="hc-s-etapas">
+        <li class="hc-s-etapa"><span class="hc-s-num">01</span><h3>A escuta</h3><p>Antes de qualquer risco no papel, ouvimos. O espaço, a luz, a forma como você vive. Um bom projeto começa sempre por uma conversa honesta.</p></li>
+        <li class="hc-s-etapa"><span class="hc-s-num">02</span><h3>O projeto</h3><p>Cada peça é desenhada do zero, com visita técnica gratuita e renderização 3D para que você veja e aprove cada detalhe antes que a madeira seja tocada.</p></li>
+        <li class="hc-s-etapa"><span class="hc-s-num">03</span><h3>O fazer</h3><p>Artesãos experientes trabalham a madeira com as mãos. Sem atalhos. Cada encaixe é verificado, cada superfície, apalpada.</p></li>
+        <li class="hc-s-etapa"><span class="hc-s-num">04</span><h3>A entrega</h3><p>A peça chega ao seu espaço com instalação inclusa. Não entregamos um móvel. Entregamos um lugar para viver.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- CTA FINAL (ref. noth.in) -->
-  <section class="cta-final">
-    <p class="section-overline"><span class="section-num" id="numCtaFinal">(04)</span>O próximo capítulo</p>
-    <h2 class="cta-final-title">Vamos começar<br><em>pela madeira.</em></h2>
-    <p class="cta-final-aside">(toda peça começa com uma conversa honesta)</p>
-    <a href="/contato" class="btn-primary" style="cursor:pointer">Iniciar projeto</a>
+  <!-- 5. ANEL DOS PROJETOS REALIZADOS (montado pelo script a partir de "trabalhos") -->
+  <section class="hc-cena" id="hc-projetos" data-telas="4.4">
+    <div class="hc-palco">
+      <div class="hc-r-cena"><div class="hc-r-anel" id="hcAnel"></div></div>
+      <div class="hc-r-centro">
+        <p class="hc-rotulo">(03) Projetos realizados</p>
+        <h2 class="hc-r-titulo">Trabalhos que já saíram do estúdio</h2>
+        <p class="hc-r-sub">Da primeira conversa à peça pronta, e hoje parte da casa de alguém.</p>
+      </div>
+      <div class="hc-r-pe">
+        <p class="hc-r-legenda" id="hcAnelLegenda"></p>
+        <a class="hc-r-ver" href="/projetos-realizados">Ver todos os projetos →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FECHAMENTO -->
+  <section class="hc-final hc-escura" id="hc-final">
+    <h2 class="hc-f-titulo" data-palavras>Vamos começar pela madeira.</h2>
+    <p class="hc-f-aside">(toda peça começa com uma conversa honesta)</p>
+    <div class="hc-f-acoes">
+      <a class="hc-botao" href="/contato">Iniciar projeto</a>
+      <a class="hc-botao-sec" href="/mobiliario">Explorar mobiliário</a>
+    </div>
   </section>
 
   <!-- FOOTER HOME -->
@@ -4323,13 +4550,15 @@ function marcaVoaParaNav(pre) {
      nao ha nada a dizer. */
   function leituraDoAlvo(alvo) {
     if (!alvo || !alvo.closest) return { estado: null, escuro: false };
-    const escuro = !!alvo.closest(BLOCOS_ESCUROS);
+    /* na home em cenas, o fundo escurece no manifesto e no fechamento */
+    const escuro = !!alvo.closest(BLOCOS_ESCUROS) ||
+      (document.documentElement.classList.contains('home-escura') && !!alvo.closest('#page-home .hc-cena, #page-home .hc-final'));
 
     const quadro = alvo.closest('.projeto-foto, .peca-foto');
     if (quadro && quadro.querySelector('.card-seta, .peca-seta')) {
       return { estado: 'arraste', escuro };
     }
-    if (alvo.closest('.hero-marquee-item')) return { estado: 'projeto', escuro };
+    if (alvo.closest('.hc-r-item')) return { estado: 'projeto', escuro };
     if (alvo.closest('.projetos-home-lista')) return { estado: 'arraste', escuro };
     if (alvo.closest('.product-card, .decor-card')) return { estado: 'ver', escuro };
     if (alvo.closest(HOVER)) return { estado: 'realce', escuro };
@@ -4355,6 +4584,12 @@ function marcaVoaParaNav(pre) {
      onde ele vai. Assim o estado nao pisca ao cruzar elementos filhos. */
   document.addEventListener('mouseover', e => aplicar(leituraDoAlvo(e.target)), { passive: true });
   document.addEventListener('mouseout', e => aplicar(leituraDoAlvo(e.relatedTarget)), { passive: true });
+  /* Na home em cenas o fundo escurece com a rolagem, sem o ponteiro sair
+     do lugar: quando o escuro troca, rele o ponto onde o mouse esta */
+  new MutationObserver(() => {
+    if (tx < 0) return;
+    aplicar(leituraDoAlvo(document.elementFromPoint(tx, ty)));
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();
 
 /* Marquee tipográfico: duplica o conteúdo para o loop ser contínuo */
@@ -5524,6 +5759,473 @@ idiomaPronto.catch(e => console.error(e));
 /* o dicionário tem 2 s: com a rede travada, a visita sai em português */
 const idiomaComPrazo = Promise.race([idiomaPronto, new Promise(r => setTimeout(r, 2000))]);
 Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita);
+
+/* HOME EM CENAS (05/12/2026)
+   As cenas da home ficam presas na tela (position: sticky) e cada uma
+   anda de 0 a 1 conforme a rolagem passa por ela. Um valor corre atras da
+   rolagem (inercia), o que da o deslize macio. So trabalha com a home
+   ativa: as outras paginas nao pagam nada por ele. Comeca depois do
+   dicionario (em /en as frases precisam chegar traduzidas antes de serem
+   quebradas em palavras) e depois da rota inicial (toda pagina gerada
+   nasce com a home ativa). */
+(function homeEmCenas() {
+  const home = document.getElementById('page-home');
+  const anel = document.getElementById('hcAnel');
+  if (!home || !anel) return;
+  const raiz = document.documentElement;
+  const nav = document.querySelector('nav');
+  const parado = reducedMotion;
+  if (parado) home.classList.add('hc-parado');
+  const lim = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const saida = t => 1 - Math.pow(1 - t, 3);
+  const suave = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const $ = (s, r = home) => r.querySelector(s);
+  const $$ = (s, r = home) => [...r.querySelectorAll(s)];
+  const celular = () => innerWidth <= 700;
+  const tr = s => (IDIOMA === 'en' && traduzir(s)) || s;
+
+  /* Projetos realizados, na ordem da lista, cada um com a primeira foto
+     (desenho tecnico fica de fora) */
+  const projetos = trabalhos
+    .map(t => ({ slug: t.slug, faixa: t.faixa || ['', t.titulo], capa: fotosDe(t).find(f => !/\.svg$/i.test(f)) }))
+    .filter(t => t.capa);
+  let itensAnel = [];
+  const legenda = document.getElementById('hcAnelLegenda');
+  function montarItensAnel() {
+    if (!projetos.length) { $('#hc-projetos').hidden = true; return; }
+    anel.innerHTML = projetos.map(t => {
+      const [bairro, nome] = t.faixa;
+      const alt = tr(nome) + (bairro ? ' · ' + bairro : '');
+      return `<a class="hc-r-item" href="${urlDoProjeto(t.slug)}"><img src="${t.capa}" alt="${alt}" width="924" height="1155" loading="lazy" decoding="async"></a>`;
+    }).join('');
+    itensAnel = $$('.hc-r-item', anel);
+  }
+
+  /* Palavras soltas para surgirem do desfoque. O texto ja vem traduzido;
+     o portugues fica guardado para o caso de o dicionario chegar depois
+     do prazo (rede lenta): ai a frase e traduzida inteira e refatiada. */
+  function fatiar() {
+    $$('[data-palavras]').forEach(el => {
+      if (el._original === undefined) el._original = el.textContent.trim();
+      const texto = el._ps ? tr(el._original) : el.textContent.trim();
+      el.textContent = '';
+      texto.split(/\s+/).forEach((p, i) => {
+        if (i) el.appendChild(document.createTextNode(' '));
+        const s = document.createElement('span'); s.className = 'hc-pl'; s.textContent = p; el.appendChild(s);
+      });
+      el._ps = $$('.hc-pl', el);
+    });
+  }
+  /* t de 0 a 1 percorre as palavras: cada uma sai do desfoque e sobe um pouco */
+  function revelar(el, t, minimo = 0, desfoque = 12) {
+    if (!el._ps) return;
+    const n = el._ps.length;
+    el._ps.forEach((s, i) => {
+      const k = saida(lim((t * (n + 1.6) - i) / 1.6));
+      const chave = k.toFixed(3);
+      if (s._k === chave) return;
+      s._k = chave;
+      s.style.opacity = (minimo + (1 - minimo) * k).toFixed(3);
+      s.style.filter = k > 0.995 ? '' : 'blur(' + ((1 - k) * desfoque).toFixed(1) + 'px)';
+      s.style.transform = k > 0.995 ? '' : 'translateY(' + ((1 - k) * 0.32).toFixed(3) + 'em)';
+    });
+  }
+
+  /* Cenas: altura em telas, posicao medida na pagina */
+  const cenas = $$('.hc-cena').map(el => ({ el, telas: parseFloat(el.dataset.telas) || 1, topo: 0, alt: 0 }));
+  const final = $('#hc-final');
+  const fundo = document.getElementById('hcFundo');
+  let vh = innerHeight, vw = innerWidth, navAlt = 82, paradas = [];
+  const topoNaPagina = el => el.getBoundingClientRect().top + scrollY;
+  function medir() {
+    /* a altura e a do palco (100svh: no celular, sem a barra do navegador
+       contar) e a largura nao conta a barra de rolagem do Windows */
+    const palco = $('.hc-palco');
+    vh = parado ? innerHeight : (palco && palco.clientHeight) || innerHeight;
+    vw = raiz.clientWidth || innerWidth;
+    navAlt = nav ? Math.round(nav.getBoundingClientRect().height) : 82;
+    home.style.setProperty('--hc-nav', navAlt + 'px');
+    cenas.forEach(c => { c.el.style.height = parado ? '' : (c.telas * 100) + 'vh'; });
+    cenas.forEach(c => { c.topo = topoNaPagina(c.el); c.alt = c.el.offsetHeight; });
+    /* escuridao do fundo ao longo da pagina: claro, escuro no manifesto,
+       claro, escuro no fechamento */
+    const m = cenas[1], fimTopo = topoNaPagina(final);
+    paradas = [
+      [m.topo - vh * 0.7, 0], [m.topo - vh * 0.05, 1],
+      [m.topo + m.alt - vh * 0.85, 1], [m.topo + m.alt - vh * 0.15, 0],
+      [fimTopo - vh * 0.75, 0], [fimTopo - vh * 0.15, 1]
+    ];
+    lerCores();
+    montarAnel();
+    montarPeca();
+  }
+  function escuridao(y) {
+    if (y <= paradas[0][0]) return paradas[0][1];
+    for (let i = 1; i < paradas.length; i++) {
+      if (y <= paradas[i][0]) {
+        const [y0, v0] = paradas[i - 1], [y1, v1] = paradas[i];
+        return v0 + (v1 - v0) * suave(lim((y - y0) / (y1 - y0)));
+      }
+    }
+    return paradas[paradas.length - 1][1];
+  }
+  /* as duas pontas vem do tema: o fundo do site (claro ou escuro) e o
+     preto da marca */
+  let CLARO = [232, 230, 225], ESCURO = [17, 17, 16];
+  function corDaVariavel(nome, reserva) {
+    const v = getComputedStyle(raiz).getPropertyValue(nome).trim();
+    const m = v.match(/^#([0-9a-f]{6})$/i);
+    if (!m) return reserva;
+    return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+  }
+  function lerCores() {
+    CLARO = corDaVariavel('--bg', [232, 230, 225]);
+    ESCURO = corDaVariavel('--tinta-fixa', [17, 17, 16]);
+  }
+  let escuroAntes = null, navAntes = '';
+  function pintarFundo(y) {
+    const d = parado ? 0 : escuridao(y);
+    if (!parado) {
+      const cor = 'rgb(' + CLARO.map((c, i) => Math.round(c + (ESCURO[i] - c) * d)).join(',') + ')';
+      fundo.style.background = cor;
+      /* o menu nao passa pelos cinzas do meio: troca de uma vez em d = 0,5
+         (com um fade curto no CSS), para os links nunca perderem contraste */
+      const corNav = 'rgb(' + (d > 0.5 ? ESCURO : CLARO).join(',') + ')';
+      if (nav && corNav !== navAntes) { nav.style.background = corNav; navAntes = corNav; }
+      /* na troca de fundo, a cena clara some com o claro e a escura com o
+         escuro: texto nunca fica sobre um cinza sem contraste */
+      cenas.forEach(c => { c.el.style.opacity = (c.el.classList.contains('hc-escura') ? d : 1 - d).toFixed(3); });
+      final.style.opacity = d.toFixed(3);
+    }
+    const escuro = d > 0.5;
+    if (escuro !== escuroAntes) { raiz.classList.toggle('home-escura', escuro); escuroAntes = escuro; }
+  }
+
+  /* 1. ABERTURA */
+  const aTitulo = $('.hc-a-titulo'), aRotulo = $('.hc-a-rotulo'), aF1 = $('.hc-a-f1'), aF2 = $('.hc-a-f2'), aDica = $('.hc-a-dica');
+  let entrada = 0;   /* a primeira frase entra sozinha, depois da abertura do site */
+  function abertura(p) {
+    /* parado: titulo e frases empilhados pelo CSS, todos inteiros */
+    if (parado) { [aTitulo, aF1, aF2].forEach(el => revelar(el, 1)); return; }
+    const k = suave(lim(p / 0.3));
+    revelar(aTitulo, entrada, 0, 16);
+    aTitulo.style.transform = 'translate(-50%, ' + (-54 - k * 22) + '%) scale(' + (1 - 0.1 * k).toFixed(4) + ')';
+    aTitulo.style.opacity = (1 - k).toFixed(3);
+    aTitulo.style.filter = k > 0.002 ? 'blur(' + (k * 10).toFixed(1) + 'px)' : '';
+    aRotulo.style.opacity = (entrada * (1 - k)).toFixed(3);
+    aDica.style.opacity = (entrada * (1 - lim(p / 0.06))).toFixed(3);
+    revelar(aF1, lim((p - 0.27) / 0.33));
+    revelar(aF2, lim((p - 0.6) / 0.26));
+  }
+
+  /* 2. MANIFESTO */
+  const mTexto = $('.hc-m-texto'), mRotulo = $('#hc-manifesto .hc-rotulo'), mLink = $('.hc-m-link');
+  function manifesto(p) {
+    mRotulo.style.opacity = lim(p / 0.08).toFixed(3);
+    revelar(mTexto, lim((p - 0.06) / 0.7), 0.1, 8);
+    mLink.style.opacity = lim((p - 0.8) / 0.12).toFixed(3);
+  }
+
+  /* 3. PECA: as cotas, o contorno e o veio se desenham; depois a foto entra */
+  const pFig = $('.hc-p-figura'), pCab = $('.hc-p-cabeca'), pTit = $('.hc-p-titulo'), pLados = $('.hc-p-lados');
+  const pFoto = $('.hc-p-figura .hc-foto');
+  const tracos = $$('.hc-p-figura [data-t]').map(el => {
+    const [a, b] = el.dataset.t.split(' ').map(Number);
+    return { el, a, b, texto: el.tagName.toLowerCase() === 'text' };
+  });
+  function desenhar(q) {
+    const f = lim((q - 0.78) / 0.14);
+    pFoto.setAttribute('opacity', f.toFixed(3));
+    tracos.forEach(t => {
+      const k = lim((q - t.a) / (t.b - t.a));
+      /* as letras das cotas saem antes da foto comecar a aparecer, e as
+         linhas se apagam enquanto ela entra: nada fica por cima da foto */
+      const fica = t.texto ? 1 - lim((q - 0.72) / 0.06) : 1 - lim((q - 0.76) / 0.12);
+      if (t.texto) { t.el.setAttribute('opacity', (k * fica).toFixed(3)); return; }
+      t.el.style.strokeDasharray = '1';
+      t.el.style.strokeDashoffset = (1 - k).toFixed(4);
+      t.el.style.opacity = fica.toFixed(3);
+    });
+  }
+  /* A figura fica entre o nome e o pe da tela, sem nunca subir por cima
+     do nome: mede o espaco livre e, se a tela for baixa, diminui a figura.
+     Ate 960 px a foto (1080 px de origem) aparece sem ser ampliada. */
+  function montarPeca() {
+    if (parado && !pFig.offsetWidth) return;
+    const cel = celular();
+    const vao = cel ? 22 : 30, pe = cel ? 20 : 28;
+    const cabBase = pCab.offsetTop + pCab.offsetHeight;
+    const livre = vh - cabBase - vao - pe;
+    let largura = cel ? vw * 0.92 : Math.min(vw * 0.7, 960);
+    pFig.style.width = largura + 'px';
+    const folha = $('.hc-p-folha', pFig);
+    const altFolha = folha.offsetHeight, altResto = pFig.offsetHeight - altFolha;
+    if (altFolha + altResto > livre && altFolha > 0) {
+      largura *= Math.max(0.45, (livre - altResto) / altFolha);
+      pFig.style.width = largura + 'px';
+    }
+    const alt = pFig.offsetHeight;
+    pFig.style.top = (cabBase + vao + Math.max(0, (livre - alt) * 0.45)) + 'px';
+  }
+  function peca(p) {
+    const sobe = saida(lim(p / 0.2));
+    pFig.style.transform = 'translate(-50%, ' + ((1 - sobe) * 60).toFixed(2) + 'vh)';
+    pFig.style.opacity = lim(p / 0.08).toFixed(3);
+    pCab.style.opacity = lim(p / 0.06).toFixed(3);
+    revelar(pTit, lim(p / 0.14), 0, 14);
+    desenhar(lim((p - 0.1) / 0.68));
+    const l = saida(lim((p - 0.8) / 0.12));
+    pLados.style.opacity = l.toFixed(3);
+    pLados.style.transform = 'translateY(' + ((1 - l) * 18).toFixed(1) + 'px)';
+  }
+
+  /* 4. PROCESSO */
+  const sCab = $('.hc-s-cabeca'), sCentro = $('.hc-s-centro'), sEsq = $('.hc-s-esq'), sDir = $('.hc-s-dir');
+  const sLeg = $('.hc-s-legenda'), sEtapas = $$('.hc-s-etapa');
+  function caixa(el, x, y, w, h) {
+    el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px';
+    el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
+  }
+  function processo(p) {
+    /* parado: cabecalho, foto e etapas em fluxo normal, pelo CSS */
+    if (parado) return;
+    const cel = celular();
+    const c = lim((p - 0.04) / 0.22);
+    sCab.style.opacity = (1 - c).toFixed(3);
+    sCab.style.transform = 'translateY(' + (-c * 6).toFixed(2) + 'vh)';
+    sCab.style.filter = c > 0.002 ? 'blur(' + (c * 8).toFixed(1) + 'px)' : '';
+    /* a foto do meio sai pequena, em 4:5, e cresce ate a altura da tela */
+    const g = suave(lim((p - 0.06) / 0.4));
+    const h0 = vh * (cel ? 0.34 : 0.36), w0 = h0 * 0.8;
+    /* no fim a foto ocupa a tela abaixo do menu, com uma margem que deixa
+       ver os cantos arredondados */
+    const margem = cel ? 10 : 14;
+    const h1 = vh - navAlt - margem * 2, w1 = cel ? vw - margem * 2 : h1 * 0.8;
+    const h = h0 + (h1 - h0) * g, w = w0 + (w1 - w0) * g;
+    const cy = vh * 0.7 + (navAlt + margem + h1 / 2 - vh * 0.7) * g;
+    caixa(sCentro, vw / 2 - w / 2, cy - h / 2, w, h);
+    /* no computador as fotos vizinhas entram de lado e fecham a tela */
+    const n = cel ? 0 : suave(lim((p - 0.3) / 0.24));
+    const vao = 12 + (1 - n) * 60;
+    [[sEsq, -1], [sDir, 1]].forEach(([el, lado]) => {
+      const x = lado < 0 ? vw / 2 - w / 2 - vao - w - (1 - n) * vw * 0.3 : vw / 2 + w / 2 + vao + (1 - n) * vw * 0.3;
+      caixa(el, x, cy - h / 2, w, h);
+      el.style.opacity = n.toFixed(3);
+      el.style.display = cel ? 'none' : '';
+    });
+    sLeg.style.opacity = lim((p - 0.42) / 0.08).toFixed(3);
+    /* as quatro etapas sobem uma a uma; no celular uma cobre a outra */
+    sEtapas.forEach((el, i) => {
+      const t = saida(lim((p - (0.52 + i * 0.1)) / 0.1));
+      const depois = cel && i < 3 ? saida(lim((p - (0.62 + i * 0.1)) / 0.1)) : 0;
+      /* o cartao sobe inteiro de baixo da tela, sem ficar translucido sobre a foto */
+      const fora = el.offsetHeight + vh * 0.06;
+      el.style.visibility = t > 0 ? '' : 'hidden';
+      el.style.transform = 'translateY(' + ((1 - t) * fora).toFixed(1) + 'px) scale(' + (1 - depois * 0.05).toFixed(4) + ')';
+      el.style.opacity = cel && depois > 0.98 ? '0' : '1';
+    });
+  }
+
+  /* 5. ANEL
+     Sem o 3D do navegador: ele desenhava cada foto pequena e ampliava a da
+     frente, que saia borrada. Aqui cada foto e desenhada no tamanho da foto
+     grande e as outras so sao reduzidas, o que nao perde nitidez. A posicao
+     no anel e calculada a mao: seno para o lado, cosseno para a profundidade. */
+  let raio = 400, larg = 180, frenteAntes = -1;
+  function montarAnel() {
+    if (!itensAnel.length) return;
+    const cel = celular();
+    raio = cel ? vw * 0.46 : Math.min(vw * 0.4, 700);
+    let alvoAlt = vh * 0.4, centro = vh * 0.56;
+    /* a foto da frente cabe inteira no vao entre a frase e a legenda. A
+       legenda e medida com o rotulo mais longo da lista: no celular ele
+       quebra em duas linhas e o pe sobe, e a foto nao pode encostar nele */
+    if (!parado) {
+      const antes = legenda.innerHTML, ver = $('.hc-r-ver');
+      const palco = $('#hc-projetos .hc-palco').getBoundingClientRect();
+      const sub = $('.hc-r-sub').getBoundingClientRect();
+      let peTopo = Infinity;
+      projetos.forEach((t, i) => {
+        legenda.innerHTML = rotuloDoAnel(i);
+        peTopo = Math.min(peTopo, legenda.getBoundingClientRect().top, ver.getBoundingClientRect().top);
+      });
+      legenda.innerHTML = antes;
+      const vaoTopo = sub.bottom - palco.top + 20;
+      const vaoBase = peTopo - palco.top - 18;
+      alvoAlt = Math.max(120, vaoBase - vaoTopo);
+      centro = (vaoTopo + vaoBase) / 2;
+    }
+    larg = Math.min(alvoAlt / 1.25, vw * (cel ? 0.8 : 0.36));
+    const alt = larg * 1.25;
+    anel.style.width = larg + 'px'; anel.style.height = alt + 'px';
+    anel.style.marginLeft = (-larg / 2) + 'px'; anel.style.marginTop = (-alt / 2) + 'px';
+    anel.style.top = centro + 'px';
+    itensAnel.forEach(it => { it.style.width = larg + 'px'; it.style.height = alt + 'px'; });
+    frenteAntes = -1;
+  }
+  function rotuloDoAnel(i) {
+    const [bairro, nome] = projetos[i].faixa;
+    return (bairro ? bairro + ' &nbsp;·&nbsp; ' : '') + '<b>' + tr(nome) + '</b>';
+  }
+  const textosAnel = ['.hc-r-centro .hc-rotulo', '.hc-r-titulo', '.hc-r-sub', '#hcAnelLegenda', '.hc-r-ver'].map(s => $(s));
+  function projetosRealizados(p) {
+    const n = itensAnel.length;
+    if (!n) return;
+    const passo = 360 / n;
+    /* o anel anda de projeto em projeto: cada um para um instante no
+       centro, grande, e so depois cede o lugar ao proximo */
+    const x = p * (n - 1), k = Math.floor(x), f = x - k;
+    const giro = -(k + suave(lim((f - 0.3) / 0.4))) * passo;
+    const subida = raio * (celular() ? 0.2 : 0.24);
+    itensAnel.forEach((it, i) => {
+      const a = (i * passo + giro) * Math.PI / 180;
+      const lado = Math.sin(a), perto = (Math.cos(a) + 1) / 2;   /* perto = 1 na frente, 0 atras */
+      const base = 0.4 + 0.16 * perto;                           /* as de tras, menores com a distancia */
+      const escala = base + (1 - base) * Math.pow(perto, 16);    /* a da frente no tamanho cheio */
+      const px = lado * raio, py = -(1 - perto) * subida;
+      it.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) scale(' + escala.toFixed(4) + ')';
+      it.style.zIndex = Math.round(perto * 100);
+      it._o = 0.3 + 0.7 * perto;
+    });
+    const frente = ((Math.round(-giro / passo) % n) + n) % n;
+    /* nenhuma foto passa por tras de texto: a que encosta num texto some */
+    const M = 14;
+    const caixas = textosAnel.map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+    itensAnel.forEach((it, i) => {
+      const r = it.getBoundingClientRect();
+      let cobre = 0;
+      caixas.forEach(c => {
+        const x = Math.max(0, Math.min(r.right, c.right + M) - Math.max(r.left, c.left - M));
+        const y = Math.max(0, Math.min(r.bottom, c.bottom + M) - Math.max(r.top, c.top - M));
+        cobre = Math.max(cobre, (x * y) / (r.width * r.height));
+      });
+      const o = it._o * lim(1 - cobre * 6);
+      it.style.opacity = o.toFixed(3);
+      it.style.pointerEvents = o < 0.2 ? 'none' : '';
+      /* so a foto da frente entra na ordem do teclado */
+      it.tabIndex = i === frente && o > 0.5 ? 0 : -1;
+    });
+    if (frente !== frenteAntes) {
+      frenteAntes = frente;
+      legenda.innerHTML = rotuloDoAnel(frente);
+    }
+    $('.hc-r-centro').style.opacity = parado ? '1' : lim(p / 0.06 + 0.2).toFixed(3);
+  }
+
+  /* 6. FECHAMENTO */
+  const fTit = $('.hc-f-titulo');
+  function fechamento() {
+    const r = final.getBoundingClientRect();
+    revelar(fTit, lim((vh * 0.9 - r.top) / (vh * 0.5)), 0, 12);
+  }
+
+  /* ROLAGEM COM INERCIA: a pagina rola normal; as cenas seguem um valor
+     que corre atras da rolagem */
+  const passos = [abertura, manifesto, peca, processo, projetosRealizados];
+  let ativa = false, atual = 0, pedido = null;
+  function quadro() {
+    pedido = null;
+    if (!ativa) return;
+    const alvo = scrollY;
+    /* salto grande (recarregar no meio, Home/End, voltar para a home):
+       vai direto, sem passar correndo pelas cenas do caminho */
+    if (Math.abs(alvo - atual) > vh * 1.2) atual = alvo;
+    atual = parado ? alvo : atual + (alvo - atual) * 0.11;
+    if (Math.abs(alvo - atual) < 0.3) atual = alvo;
+    cenas.forEach((c, i) => {
+      const p = parado ? (i === 4 ? 0 : 1) : lim((atual - c.topo) / Math.max(1, c.alt - vh));
+      passos[i](p);
+    });
+    pintarFundo(atual);
+    if (parado) { revelar(fTit, 1); return; }
+    fechamento();
+    if (atual !== alvo || entrada < 1) pedido = requestAnimationFrame(quadro);
+  }
+  const agendar = () => { if (ativa && !pedido) pedido = requestAnimationFrame(quadro); };
+
+  /* Entrada da primeira frase: por tempo, depois que a cortina da
+     abertura do site sobe */
+  function subirEntrada() {
+    if (parado) { entrada = 1; return; }
+    let t0 = null;
+    (function subir() {
+      const pre = document.getElementById('preloader');
+      if (pre && !pre.classList.contains('done')) { requestAnimationFrame(subir); return; }
+      if (t0 === null) t0 = performance.now() + 250;
+      entrada = lim((performance.now() - t0) / 1400);
+      agendar();
+      if (entrada < 1) requestAnimationFrame(subir);
+    })();
+  }
+
+  /* Liga ao entrar na home e desliga ao sair: o menu volta ao normal */
+  let iniciada = false;
+  function ligar() {
+    if (ativa) return;
+    ativa = true;
+    raiz.classList.add('home-cenas');
+    escuroAntes = null; navAntes = '';
+    /* vindo de outra pagina, a home abre ja no alto: a subida suave da
+       troca de pagina passaria pelas cenas de tras para frente, com o
+       fundo escurecendo no caminho. Na carga, a rolagem fica onde esta. */
+    if (iniciada && scrollY) scrollTo({ top: 0, behavior: 'instant' });
+    if (pedido) { cancelAnimationFrame(pedido); pedido = null; }
+    medir(); atual = scrollY; frenteAntes = -1;
+    quadro();
+    requestAnimationFrame(() => { if (ativa) { medir(); agendar(); } });
+  }
+  function desligar() {
+    if (!ativa) return;
+    ativa = false;
+    if (pedido) { cancelAnimationFrame(pedido); pedido = null; }
+    raiz.classList.remove('home-cenas', 'home-escura');
+    escuroAntes = null; navAntes = '';
+    if (nav) nav.style.background = '';
+    fundo.style.background = '';
+  }
+  const conferir = () => { home.classList.contains('active') ? ligar() : desligar(); };
+
+  /* Teclado: o foco que entra num link ainda apagado da cena leva a
+     rolagem ao ponto em que a cena esta inteira. Depois do quadro em que o
+     navegador ja rolou ate o elemento. */
+  home.addEventListener('focusin', e => {
+    if (parado || !ativa) return;
+    const cena = cenas.find(c => c.el.contains(e.target));
+    if (!cena || cena.el.id === 'hc-projetos') return;
+    requestAnimationFrame(() => {
+      const p = lim((scrollY - cena.topo) / Math.max(1, cena.alt - vh));
+      if (p >= 0.93) return;
+      const y = Math.round(cena.topo + 0.95 * (cena.alt - vh));
+      scrollTo({ top: y, behavior: 'instant' });
+      atual = y; agendar();
+    });
+  });
+
+  Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(() => {
+    montarItensAnel();
+    /* em /en o link da peca vai para a pagina em ingles */
+    const verPeca = document.getElementById('hcVerPeca');
+    if (verPeca) verPeca.setAttribute('href', urlDaPeca('rack-urca'));
+    const semDicionario = IDIOMA === 'en' && !DICIONARIO;
+    fatiar();
+    /* em /en, dicionario que chega depois do prazo: frases e legendas de novo */
+    if (semDicionario) idiomaPronto.then(() => {
+      if (!DICIONARIO) return;
+      fatiar(); frenteAntes = -1;
+      if (ativa) { medir(); quadro(); }
+    }).catch(() => {});
+    subirEntrada();
+    new MutationObserver(conferir).observe(home, { attributes: true, attributeFilter: ['class'] });
+    /* troca de tema: as pontas da cor do fundo mudam */
+    new MutationObserver(() => { lerCores(); escuroAntes = null; navAntes = ''; if (ativa) { atual = scrollY - 1; agendar(); } })
+      .observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
+    addEventListener('scroll', agendar, { passive: true });
+    addEventListener('resize', () => { if (ativa) { medir(); agendar(); } });
+    if (document.fonts) document.fonts.ready.then(() => { if (ativa) { medir(); agendar(); } });
+    conferir();
+    iniciada = true;
+  });
+})();
 </script>
 </body>
 </html>
