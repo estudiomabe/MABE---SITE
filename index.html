@@ -2144,51 +2144,93 @@
     #page-home .hc-final .hc-botao { background: var(--papel-fixo); color: var(--tinta-fixa); }
     #page-home .hc-final .hc-botao-sec { border-color: rgba(232, 230, 225, 0.35); color: var(--papel-fixo); }
 
+    /* EM FLUXO: no celular (e para quem pede menos movimento) as cenas
+       viram blocos em sequencia, sem nada preso na tela. A pagina rola como
+       qualquer outra; cada bloco aparece uma vez, ao entrar na tela, e o
+       Rack Urca se desenha sozinho. A classe hc-fluxo vem do script. */
+    #page-home.hc-fluxo .hc-cena { height: auto !important; }
+    #page-home.hc-fluxo .hc-palco { position: relative; height: auto; overflow: visible; padding: 5.5rem 7vw; }
+    #page-home.hc-fluxo .hc-escura { background: var(--tinta-fixa); }
+    /* abertura: a frase grande sozinha na primeira tela, as outras duas logo abaixo */
+    #page-home.hc-fluxo #hc-abertura .hc-palco { padding: 100vh 0 0; padding-top: 100svh; }
+    #page-home.hc-fluxo .hc-a-titulo { top: 50vh; top: 50svh; }
+    #page-home.hc-fluxo .hc-a-dica { bottom: auto; top: calc(95vh - 62px); top: calc(95svh - 62px); }
+    #page-home.hc-fluxo .hc-a-frases { position: static; transform: none; width: auto; max-width: 780px; margin: 0 auto; padding: 1rem 7vw 5.5rem; }
+    /* manifesto: faixa escura */
+    #page-home.hc-fluxo #hc-manifesto .hc-palco { padding: 6.5rem 7vw; }
+    #page-home.hc-fluxo .hc-centro { position: static; transform: none; }
+    #page-home.hc-fluxo .hc-m-caixa { width: auto; max-width: 980px; margin: 0 auto; }
+    /* peca: nome, desenho e texto um embaixo do outro */
+    #page-home.hc-fluxo .hc-p-cabeca { position: static; }
+    #page-home.hc-fluxo .hc-p-figura { position: static; transform: none; width: auto; max-width: 960px; margin: 2.2rem auto 0; }
+    /* processo: cabecalho, a foto e as quatro etapas em lista */
+    #page-home.hc-fluxo .hc-s-cabeca { position: static; }
+    #page-home.hc-fluxo .hc-s-esq, #page-home.hc-fluxo .hc-s-dir { display: none; }
+    #page-home.hc-fluxo .hc-s-centro { position: static; display: block; width: 100%; max-width: 440px; height: auto; aspect-ratio: 4 / 5; margin: 2.4rem auto 0; }
+    #page-home.hc-fluxo .hc-s-legenda { position: static; width: fit-content; margin: 0.9rem auto 0; padding: 0; background: none; color: var(--muted); }
+    #page-home.hc-fluxo .hc-s-etapas {
+      position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 2rem;
+      max-width: 1200px; height: auto; margin: 2.8rem auto 0;
+    }
+    #page-home.hc-fluxo .hc-s-etapa { position: static; background: none; padding: 1.4rem 0 1.5rem; border-top: 1px solid var(--border); }
+    /* projetos: fotos lado a lado, de arrastar com o dedo; cada uma com o nome embaixo */
+    #page-home.hc-fluxo #hc-projetos .hc-palco { display: flex; flex-direction: column; padding: 5.5rem 0 4.5rem; }
+    #page-home.hc-fluxo .hc-r-centro { position: static; order: 1; padding: 0 7vw; }
+    #page-home.hc-fluxo .hc-r-cena { position: static; order: 2; margin-top: 2.2rem; }
+    #page-home.hc-fluxo .hc-r-anel {
+      position: static; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 0 7vw 0.4rem; scroll-padding-inline: 7vw; scrollbar-width: none; overscroll-behavior-x: contain;
+    }
+    #page-home.hc-fluxo .hc-r-anel::-webkit-scrollbar { display: none; }
+    #page-home.hc-fluxo .hc-r-item {
+      position: static; flex: 0 0 min(72vw, 300px); background: none; border-radius: 0; overflow: visible;
+      box-shadow: none; scroll-snap-align: start;
+      /* o foco que chega pelo teclado nao deixa a foto embaixo do menu fixo */
+      scroll-margin-top: calc(var(--hc-nav, 82px) + 12px);
+    }
+    #page-home.hc-fluxo .hc-r-item img { height: auto; aspect-ratio: 4 / 5; border-radius: 10px; background: var(--bg-dark); }
+    #page-home .hc-r-cap { display: none; }
+    #page-home.hc-fluxo .hc-r-cap {
+      display: block; margin-top: 0.8rem; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    #page-home.hc-fluxo .hc-r-cap b { display: block; margin-top: 0.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    #page-home.hc-fluxo .hc-r-legenda { display: none; }
+    #page-home.hc-fluxo .hc-r-pe { position: static; order: 3; margin-top: 1.2rem; }
+    /* fechamento: faixa escura que emenda no rodape */
+    #page-home.hc-fluxo .hc-final { min-height: 0; padding: 6.5rem 8vw 6rem; }
+    /* cada bloco sobe e aparece ao entrar na tela (so com movimento) */
+    #page-home.hc-fluxo .hc-surge { transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    #page-home.hc-fluxo .hc-surge:not(.hc-visto) { opacity: 0; transform: translateY(24px); }
+    /* em tela larga e alta (menos movimento no computador) os projetos
+       viram grade; o celular deitado fica com o carrossel */
+    @media (min-width: 701px) and (min-height: 501px) {
+      #page-home.hc-fluxo .hc-r-anel { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 2rem; }
+      #page-home.hc-fluxo .hc-r-item { flex-basis: 240px; }
+    }
+
+    /* tela baixa (celular deitado): o titulo da abertura menor e abaixo do rotulo */
+    @media (max-height: 500px) {
+      #page-home.hc-fluxo .hc-a-titulo { font-size: clamp(2rem, 11vh, 3.4rem); top: calc(50vh + 1.5rem); top: calc(50svh + 1.5rem); }
+    }
+
     /* CELULAR */
     @media (max-width: 700px) {
+      #page-home.hc-fluxo .hc-palco { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+      /* na largura do celular as letras das cotas nao se leem; as medidas
+         estao escritas logo abaixo do desenho */
+      #page-home .hc-cota-txt { display: none; }
       #page-home .hc-a-rotulo { top: max(16vh, calc(var(--hc-nav, 82px) + 1rem)); }
-      #page-home .hc-p-cabeca { top: max(15vh, calc(var(--hc-nav, 82px) + 0.75rem)); }
-      #page-home .hc-p-figura { width: 92vw; top: 52%; }
       #page-home .hc-p-lados { flex-direction: column; gap: 0.8rem; }
       #page-home .hc-p-dir, #page-home .hc-p-medida { text-align: left; }
-      #page-home .hc-s-cabeca { top: max(15vh, calc(var(--hc-nav, 82px) + 0.75rem)); }
-      #page-home .hc-s-legenda { left: 5vw; top: calc(var(--hc-nav, 82px) + 4px); }
-      /* o botao do WhatsApp encolhe para o canto, como nas paginas de
-         texto, e o pe das cenas sobe acima dele: nada de texto coberto */
+      #page-home .hc-r-titulo { font-size: clamp(2rem, 9vw, 2.6rem); }
+      /* o botao do WhatsApp encolhe para o canto, como nas paginas de texto */
       body:has(#page-home.active) .whatsapp-fab {
         width: 44px; height: 44px; bottom: 0.75rem; right: 0.75rem;
         box-shadow: 0 4px 16px rgba(37,211,102,0.25);
       }
       body:has(#page-home.active) .whatsapp-fab svg { width: 22px; height: 22px; }
-      #page-home .hc-s-etapas { display: block; left: 5vw; right: 5vw; bottom: 64px; height: 11.5rem; }
-      #page-home .hc-s-etapa { position: absolute; left: 0; right: 0; bottom: 0; }
-      #page-home .hc-r-pe { bottom: 64px; }
-      #page-home .hc-r-centro { top: calc(var(--hc-nav, 82px) + 12px); }
-      #page-home .hc-r-anel { top: 54%; }
-      #page-home .hc-r-item { border-radius: 10px; }
-      #page-home .hc-r-titulo { font-size: clamp(2rem, 9vw, 2.6rem); }
     }
-
-    /* QUEM PEDE MENOS MOVIMENTO: cada cena ocupa uma tela, ja no estado final */
-    #page-home.hc-parado .hc-cena { height: auto !important; }
-    #page-home.hc-parado .hc-palco { position: relative; }
-    #page-home.hc-parado .hc-escura { background: var(--tinta-fixa); }
-    /* abertura e processo empilhados, sem nada por cima da foto */
-    #page-home.hc-parado #hc-abertura .hc-palco,
-    #page-home.hc-parado #hc-processo .hc-palco {
-      height: auto; min-height: 100vh; min-height: 100svh; overflow: visible;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
-      padding: calc(var(--hc-nav, 82px) + 2rem) 6vw 3.5rem;
-    }
-    #page-home.hc-parado .hc-a-rotulo, #page-home.hc-parado .hc-a-titulo, #page-home.hc-parado .hc-a-frases,
-    #page-home.hc-parado .hc-s-cabeca, #page-home.hc-parado .hc-s-legenda, #page-home.hc-parado .hc-s-etapas,
-    #page-home.hc-parado .hc-s-foto, #page-home.hc-parado .hc-s-etapa {
-      position: static; transform: none; left: auto; right: auto; top: auto; bottom: auto;
-    }
-    #page-home.hc-parado .hc-a-dica, #page-home.hc-parado .hc-s-esq, #page-home.hc-parado .hc-s-dir { display: none; }
-    #page-home.hc-parado .hc-s-centro { width: min(100%, 440px); height: auto; aspect-ratio: 4 / 5; }
-    #page-home.hc-parado .hc-s-legenda { margin-top: -1.2rem; }
-    #page-home.hc-parado .hc-s-etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); width: 100%; height: auto; }
     @media (prefers-reduced-motion: reduce) {
       #page-home .hc-a-dica i { animation: none; transform: none; }
     }
@@ -5164,13 +5206,16 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   const raiz = document.documentElement;
   const nav = document.querySelector('nav');
   const parado = reducedMotion;
-  if (parado) home.classList.add('hc-parado');
+  /* Em fluxo (celular, tela baixa ou menos movimento) nada fica preso na
+     tela: ver "EM FLUXO" no CSS. Decidido de novo a cada medida, para o
+     celular que gira. */
+  let fluxo = null;
+  const querFluxo = () => parado || innerWidth <= 700 || innerHeight <= 500;
   const lim = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const saida = t => 1 - Math.pow(1 - t, 3);
   const suave = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const $ = (s, r = home) => r.querySelector(s);
   const $$ = (s, r = home) => [...r.querySelectorAll(s)];
-  const celular = () => innerWidth <= 700;
   const tr = s => (IDIOMA === 'en' && traduzir(s)) || s;
 
   /* Projetos realizados, na ordem da lista, cada um com a primeira foto
@@ -5185,7 +5230,9 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
     anel.innerHTML = projetos.map(t => {
       const [bairro, nome] = t.faixa;
       const alt = tr(nome) + (bairro ? ' · ' + bairro : '');
-      return `<a class="hc-r-item" href="${urlDoProjeto(t.slug)}"><img src="${t.capa}" alt="${alt}" width="924" height="1155" loading="lazy" decoding="async"></a>`;
+      /* o nome embaixo da foto so aparece em fluxo; no anel a legenda e uma so */
+      const cap = `<span class="hc-r-cap" aria-hidden="true">${bairro || '&nbsp;'}<b>${tr(nome)}</b></span>`;
+      return `<a class="hc-r-item" href="${urlDoProjeto(t.slug)}"><img src="${t.capa}" alt="${alt}" width="924" height="1155" loading="lazy" decoding="async">${cap}</a>`;
     }).join('');
     itensAnel = $$('.hc-r-item', anel);
   }
@@ -5226,15 +5273,40 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   const fundo = document.getElementById('hcFundo');
   let vh = innerHeight, vw = innerWidth, navAlt = 82, paradas = [];
   const topoNaPagina = el => el.getBoundingClientRect().top + scrollY;
+  /* Lugar da leitura: a cena no meio da tela e quanto dela ja passou.
+     Quando o modo troca no meio da pagina, a altura da home muda muito e
+     a rolagem volta para o mesmo ponto da historia. */
+  function lugarDaLeitura() {
+    const meio = scrollY + innerHeight / 2;
+    const el = [...cenas.map(c => c.el), final].find(b => {
+      const t = topoNaPagina(b);
+      return meio >= t && meio < t + b.offsetHeight;
+    });
+    return el ? { el, f: (meio - topoNaPagina(el)) / el.offsetHeight } : null;
+  }
   function medir() {
+    navAlt = nav ? Math.round(nav.getBoundingClientRect().height) : 82;
+    home.style.setProperty('--hc-nav', navAlt + 'px');
+    let lugar = null;
+    if (querFluxo() !== fluxo) {
+      if (fluxo !== null && ativa) lugar = lugarDaLeitura();
+      trocarModo();
+    }
+    medirModo();
+    if (lugar) {
+      const y = topoNaPagina(lugar.el) + lugar.f * lugar.el.offsetHeight - innerHeight / 2;
+      scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
+      atual = scrollY;
+    }
+  }
+  function medirModo() {
+    if (fluxo) { vh = innerHeight; vw = raiz.clientWidth || innerWidth; return; }
     /* a altura e a do palco (100svh: no celular, sem a barra do navegador
        contar) e a largura nao conta a barra de rolagem do Windows */
     const palco = $('.hc-palco');
-    vh = parado ? innerHeight : (palco && palco.clientHeight) || innerHeight;
+    vh = (palco && palco.clientHeight) || innerHeight;
     vw = raiz.clientWidth || innerWidth;
-    navAlt = nav ? Math.round(nav.getBoundingClientRect().height) : 82;
-    home.style.setProperty('--hc-nav', navAlt + 'px');
-    cenas.forEach(c => { c.el.style.height = parado ? '' : (c.telas * 100) + 'vh'; });
+    cenas.forEach(c => { c.el.style.height = (c.telas * 100) + 'vh'; });
     cenas.forEach(c => { c.topo = topoNaPagina(c.el); c.alt = c.el.offsetHeight; });
     /* escuridao do fundo ao longo da pagina: claro, escuro no manifesto,
        claro, escuro no fechamento */
@@ -5273,8 +5345,8 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   }
   let escuroAntes = null, navAntes = '';
   function pintarFundo(y) {
-    const d = parado ? 0 : escuridao(y);
-    if (!parado) {
+    const d = fluxo ? 0 : escuridao(y);
+    if (!fluxo) {
       const cor = 'rgb(' + CLARO.map((c, i) => Math.round(c + (ESCURO[i] - c) * d)).join(',') + ')';
       fundo.style.background = cor;
       /* o menu nao passa pelos cinzas do meio: troca de uma vez em d = 0,5
@@ -5294,8 +5366,6 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   const aTitulo = $('.hc-a-titulo'), aRotulo = $('.hc-a-rotulo'), aF1 = $('.hc-a-f1'), aF2 = $('.hc-a-f2'), aDica = $('.hc-a-dica');
   let entrada = 0;   /* a primeira frase entra sozinha, depois da abertura do site */
   function abertura(p) {
-    /* parado: titulo e frases empilhados pelo CSS, todos inteiros */
-    if (parado) { [aTitulo, aF1, aF2].forEach(el => revelar(el, 1)); return; }
     const k = suave(lim(p / 0.3));
     revelar(aTitulo, entrada, 0, 16);
     aTitulo.style.transform = 'translate(-50%, ' + (-54 - k * 22) + '%) scale(' + (1 - 0.1 * k).toFixed(4) + ')';
@@ -5340,12 +5410,10 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
      do nome: mede o espaco livre e, se a tela for baixa, diminui a figura.
      Ate 960 px a foto (1080 px de origem) aparece sem ser ampliada. */
   function montarPeca() {
-    if (parado && !pFig.offsetWidth) return;
-    const cel = celular();
-    const vao = cel ? 22 : 30, pe = cel ? 20 : 28;
+    const vao = 30, pe = 28;
     const cabBase = pCab.offsetTop + pCab.offsetHeight;
     const livre = vh - cabBase - vao - pe;
-    let largura = cel ? vw * 0.92 : Math.min(vw * 0.7, 960);
+    let largura = Math.min(vw * 0.7, 960);
     pFig.style.width = largura + 'px';
     const folha = $('.hc-p-folha', pFig);
     const altFolha = folha.offsetHeight, altResto = pFig.offsetHeight - altFolha;
@@ -5376,42 +5444,36 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
     el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
   }
   function processo(p) {
-    /* parado: cabecalho, foto e etapas em fluxo normal, pelo CSS */
-    if (parado) return;
-    const cel = celular();
     const c = lim((p - 0.04) / 0.22);
     sCab.style.opacity = (1 - c).toFixed(3);
     sCab.style.transform = 'translateY(' + (-c * 6).toFixed(2) + 'vh)';
     sCab.style.filter = c > 0.002 ? 'blur(' + (c * 8).toFixed(1) + 'px)' : '';
     /* a foto do meio sai pequena, em 4:5, e cresce ate a altura da tela */
     const g = suave(lim((p - 0.06) / 0.4));
-    const h0 = vh * (cel ? 0.34 : 0.36), w0 = h0 * 0.8;
+    const h0 = vh * 0.36, w0 = h0 * 0.8;
     /* no fim a foto ocupa a tela abaixo do menu, com uma margem que deixa
        ver os cantos arredondados */
-    const margem = cel ? 10 : 14;
-    const h1 = vh - navAlt - margem * 2, w1 = cel ? vw - margem * 2 : h1 * 0.8;
+    const margem = 14;
+    const h1 = vh - navAlt - margem * 2, w1 = h1 * 0.8;
     const h = h0 + (h1 - h0) * g, w = w0 + (w1 - w0) * g;
     const cy = vh * 0.7 + (navAlt + margem + h1 / 2 - vh * 0.7) * g;
     caixa(sCentro, vw / 2 - w / 2, cy - h / 2, w, h);
-    /* no computador as fotos vizinhas entram de lado e fecham a tela */
-    const n = cel ? 0 : suave(lim((p - 0.3) / 0.24));
+    /* as fotos vizinhas entram de lado e fecham a tela */
+    const n = suave(lim((p - 0.3) / 0.24));
     const vao = 12 + (1 - n) * 60;
     [[sEsq, -1], [sDir, 1]].forEach(([el, lado]) => {
       const x = lado < 0 ? vw / 2 - w / 2 - vao - w - (1 - n) * vw * 0.3 : vw / 2 + w / 2 + vao + (1 - n) * vw * 0.3;
       caixa(el, x, cy - h / 2, w, h);
       el.style.opacity = n.toFixed(3);
-      el.style.display = cel ? 'none' : '';
     });
     sLeg.style.opacity = lim((p - 0.42) / 0.08).toFixed(3);
-    /* as quatro etapas sobem uma a uma; no celular uma cobre a outra */
+    /* as quatro etapas sobem uma a uma */
     sEtapas.forEach((el, i) => {
       const t = saida(lim((p - (0.52 + i * 0.1)) / 0.1));
-      const depois = cel && i < 3 ? saida(lim((p - (0.62 + i * 0.1)) / 0.1)) : 0;
       /* o cartao sobe inteiro de baixo da tela, sem ficar translucido sobre a foto */
       const fora = el.offsetHeight + vh * 0.06;
       el.style.visibility = t > 0 ? '' : 'hidden';
-      el.style.transform = 'translateY(' + ((1 - t) * fora).toFixed(1) + 'px) scale(' + (1 - depois * 0.05).toFixed(4) + ')';
-      el.style.opacity = cel && depois > 0.98 ? '0' : '1';
+      el.style.transform = 'translateY(' + ((1 - t) * fora).toFixed(1) + 'px)';
     });
   }
 
@@ -5423,28 +5485,23 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   let raio = 400, larg = 180, frenteAntes = -1;
   function montarAnel() {
     if (!itensAnel.length) return;
-    const cel = celular();
-    raio = cel ? vw * 0.46 : Math.min(vw * 0.4, 700);
-    let alvoAlt = vh * 0.4, centro = vh * 0.56;
+    raio = Math.min(vw * 0.4, 700);
     /* a foto da frente cabe inteira no vao entre a frase e a legenda. A
-       legenda e medida com o rotulo mais longo da lista: no celular ele
-       quebra em duas linhas e o pe sobe, e a foto nao pode encostar nele */
-    if (!parado) {
-      const antes = legenda.innerHTML, ver = $('.hc-r-ver');
-      const palco = $('#hc-projetos .hc-palco').getBoundingClientRect();
-      const sub = $('.hc-r-sub').getBoundingClientRect();
-      let peTopo = Infinity;
-      projetos.forEach((t, i) => {
-        legenda.innerHTML = rotuloDoAnel(i);
-        peTopo = Math.min(peTopo, legenda.getBoundingClientRect().top, ver.getBoundingClientRect().top);
-      });
-      legenda.innerHTML = antes;
-      const vaoTopo = sub.bottom - palco.top + 20;
-      const vaoBase = peTopo - palco.top - 18;
-      alvoAlt = Math.max(120, vaoBase - vaoTopo);
-      centro = (vaoTopo + vaoBase) / 2;
-    }
-    larg = Math.min(alvoAlt / 1.25, vw * (cel ? 0.8 : 0.36));
+       legenda e medida com o rotulo mais longo da lista: em tela estreita
+       ele quebra em duas linhas e o pe sobe, e a foto nao pode encostar nele */
+    const antes = legenda.innerHTML, ver = $('.hc-r-ver');
+    const palco = $('#hc-projetos .hc-palco').getBoundingClientRect();
+    const sub = $('.hc-r-sub').getBoundingClientRect();
+    let peTopo = Infinity;
+    projetos.forEach((t, i) => {
+      legenda.innerHTML = rotuloDoAnel(i);
+      peTopo = Math.min(peTopo, legenda.getBoundingClientRect().top, ver.getBoundingClientRect().top);
+    });
+    legenda.innerHTML = antes;
+    const vaoTopo = sub.bottom - palco.top + 20;
+    const vaoBase = peTopo - palco.top - 18;
+    const alvoAlt = Math.max(120, vaoBase - vaoTopo), centro = (vaoTopo + vaoBase) / 2;
+    larg = Math.min(alvoAlt / 1.25, vw * 0.36);
     const alt = larg * 1.25;
     anel.style.width = larg + 'px'; anel.style.height = alt + 'px';
     anel.style.marginLeft = (-larg / 2) + 'px'; anel.style.marginTop = (-alt / 2) + 'px';
@@ -5465,7 +5522,7 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
        centro, grande, e so depois cede o lugar ao proximo */
     const x = p * (n - 1), k = Math.floor(x), f = x - k;
     const giro = -(k + suave(lim((f - 0.3) / 0.4))) * passo;
-    const subida = raio * (celular() ? 0.2 : 0.24);
+    const subida = raio * 0.24;
     itensAnel.forEach((it, i) => {
       const a = (i * passo + giro) * Math.PI / 180;
       const lado = Math.sin(a), perto = (Math.cos(a) + 1) / 2;   /* perto = 1 na frente, 0 atras */
@@ -5498,7 +5555,7 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
       frenteAntes = frente;
       legenda.innerHTML = rotuloDoAnel(frente);
     }
-    $('.hc-r-centro').style.opacity = parado ? '1' : lim(p / 0.06 + 0.2).toFixed(3);
+    $('.hc-r-centro').style.opacity = lim(p / 0.06 + 0.2).toFixed(3);
   }
 
   /* 6. FECHAMENTO */
@@ -5508,6 +5565,61 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
     revelar(fTit, lim((vh * 0.9 - r.top) / (vh * 0.5)), 0, 12);
   }
 
+  /* EM FLUXO: nada segue a rolagem. Cada bloco aparece uma vez, quando
+     entra na tela: as frases saem do desfoque palavra a palavra, por tempo,
+     e o Rack Urca se desenha e vira foto. Com menos movimento, tudo ja
+     aparece pronto. */
+  const palavras = $$('[data-palavras]').filter(el => el !== aTitulo);
+  const surgem = () => [mRotulo, mLink, $('.hc-p-cabeca .hc-rotulo'), pFig, pLados, sCab, sCentro, sLeg, ...sEtapas,
+    $('.hc-r-centro'), $('.hc-r-cena'), $('.hc-r-pe'), $('.hc-f-aside'), $('.hc-f-acoes')];
+  let olho = null, geracao = 0;
+  function animar(ms, f, fim) {
+    const g = geracao, t0 = performance.now();
+    (function passo(agora) {
+      if (g !== geracao) return;
+      const t = lim((agora - t0) / ms);
+      f(t);
+      if (t < 1) requestAnimationFrame(passo); else if (fim) fim();
+    })(t0);
+  }
+  function surgir(el) {
+    if (palavras.includes(el)) {
+      el._surgiu = true;
+      const manif = el === mTexto;
+      animar(Math.min(2400, 500 + (el._ps || []).length * 90), t => revelar(el, t, manif ? 0.1 : 0, manif ? 8 : 12));
+      return;
+    }
+    el.classList.add('hc-visto');
+    /* o desenho tecnico: cotas, contorno e veio, depois a foto */
+    if (el === pFig) animar(3000, desenhar);
+  }
+  /* Limpa o que um modo deixou escrito nos elementos antes de o outro
+     comecar (o celular que gira troca de modo no meio da pagina) */
+  function trocarModo() {
+    fluxo = querFluxo();
+    geracao++;
+    if (olho) { olho.disconnect(); olho = null; }
+    home.classList.toggle('hc-fluxo', fluxo);
+    [aTitulo, aRotulo, aDica, mRotulo, mLink, pFig, pCab, pLados, sCab, sCentro, sEsq, sDir, sLeg, ...sEtapas, anel, ...itensAnel,
+      $('.hc-r-centro'), final, fundo, ...cenas.map(c => c.el)].forEach(el => el.removeAttribute('style'));
+    itensAnel.forEach(it => it.removeAttribute('tabindex'));
+    surgem().forEach(el => el.classList.remove('hc-surge', 'hc-visto'));
+    raiz.classList.remove('home-escura');
+    if (nav) nav.style.background = '';
+    escuroAntes = null; navAntes = ''; frenteAntes = -1;
+    if (!fluxo) return;
+    if (parado) { palavras.forEach(el => revelar(el, 1)); desenhar(1); return; }
+    palavras.forEach(el => { el._surgiu = false; revelar(el, 0); });
+    desenhar(0);
+    surgem().forEach(el => el.classList.add('hc-surge'));
+    olho = new IntersectionObserver(itens => itens.forEach(e => {
+      if (!e.isIntersecting) return;
+      olho.unobserve(e.target);
+      surgir(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    [...palavras, ...surgem()].forEach(el => olho.observe(el));
+  }
+
   /* ROLAGEM COM INERCIA: a pagina rola normal; as cenas seguem um valor
      que corre atras da rolagem */
   const passos = [abertura, manifesto, peca, processo, projetosRealizados];
@@ -5515,18 +5627,25 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   function quadro() {
     pedido = null;
     if (!ativa) return;
+    if (fluxo) {
+      /* so a primeira frase anda, por tempo, depois da abertura do site */
+      revelar(aTitulo, entrada, 0, 16);
+      aRotulo.style.opacity = entrada.toFixed(3);
+      aDica.style.opacity = (entrada * (1 - lim(scrollY / (innerHeight * 0.06)))).toFixed(3);
+      if (entrada < 1) pedido = requestAnimationFrame(quadro);
+      return;
+    }
     const alvo = scrollY;
     /* salto grande (recarregar no meio, Home/End, voltar para a home):
        vai direto, sem passar correndo pelas cenas do caminho */
     if (Math.abs(alvo - atual) > vh * 1.2) atual = alvo;
-    atual = parado ? alvo : atual + (alvo - atual) * 0.11;
+    atual += (alvo - atual) * 0.11;
     if (Math.abs(alvo - atual) < 0.3) atual = alvo;
     cenas.forEach((c, i) => {
-      const p = parado ? (i === 4 ? 0 : 1) : lim((atual - c.topo) / Math.max(1, c.alt - vh));
+      const p = lim((atual - c.topo) / Math.max(1, c.alt - vh));
       passos[i](p);
     });
     pintarFundo(atual);
-    if (parado) { revelar(fTit, 1); return; }
     fechamento();
     if (atual !== alvo || entrada < 1) pedido = requestAnimationFrame(quadro);
   }
@@ -5574,11 +5693,18 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
   }
   const conferir = () => { home.classList.contains('active') ? ligar() : desligar(); };
 
+  /* Teclado no carrossel (fluxo): a foto focada vai inteira para a tela,
+     o que o navegador nao faz sozinho com o encaixe de cada foto */
+  anel.addEventListener('focusin', e => {
+    const it = fluxo && e.target.closest('.hc-r-item');
+    if (it) it.scrollIntoView({ inline: 'start', block: 'nearest', behavior: parado ? 'auto' : 'smooth' });
+  });
+
   /* Teclado: o foco que entra num link ainda apagado da cena leva a
      rolagem ao ponto em que a cena esta inteira. Depois do quadro em que o
      navegador ja rolou ate o elemento. */
   home.addEventListener('focusin', e => {
-    if (parado || !ativa) return;
+    if (fluxo || !ativa) return;
     const cena = cenas.find(c => c.el.contains(e.target));
     if (!cena || cena.el.id === 'hc-projetos') return;
     requestAnimationFrame(() => {
@@ -5600,7 +5726,9 @@ Promise.allSettled([idiomaComPrazo, rotaInicialPronta]).then(mabePrimeiraVisita)
     /* em /en, dicionario que chega depois do prazo: frases e legendas de novo */
     if (semDicionario) idiomaPronto.then(() => {
       if (!DICIONARIO) return;
-      fatiar(); frenteAntes = -1;
+      fatiar(); montarItensAnel(); frenteAntes = -1;
+      /* em fluxo, a frase que ainda nao entrou na tela continua apagada */
+      if (fluxo && !parado) palavras.forEach(el => revelar(el, el._surgiu ? 1 : 0));
       if (ativa) { medir(); quadro(); }
     }).catch(() => {});
     subirEntrada();
