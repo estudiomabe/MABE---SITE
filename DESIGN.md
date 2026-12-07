@@ -95,7 +95,7 @@ Títulos de página e de seção já estão em Poppins (pedido do Mateus em 12/1
 
 ## 5. Layout e componentes
 
-- **Cantos retos.** Sem `border-radius`, exceto em círculo de verdade: avatar, contador do carrinho, botão do WhatsApp. Exceções decididas pelo Mateus: as fotos e a folha do Rack Urca nas cenas da home (raio de 18 px; 14 px nas fotos do anel de projetos, 10 px no celular, 05/12/2026; antes valia para a faixa "Projetos recentes", que saiu) e os botões de escolher a madeira na página da peça, em forma de pílula. Fora disso, nada arredonda. **[vale]**
+- **Cantos retos.** Sem `border-radius`, exceto em círculo de verdade: avatar, contador do carrinho, botão do WhatsApp. Exceções decididas pelo Mateus: as fotos e a folha do Rack Urca nas cenas da home (raio de 18 px; 14 px nas fotos do anel de projetos, 10 px no celular, 05/12/2026; antes valia para a faixa "Projetos recentes", que saiu), as fotos da faixa do Instagram na home (10 px; 6 px no celular, 06/12/2026, aprovado pelo Mateus no protótipo) e os botões de escolher a madeira na página da peça, em forma de pílula. Fora disso, nada arredonda. **[vale]**
 - **Sombra só onde algo flutua de verdade**: menu fixo ao rolar, submenu, aviso de cookies, botão do WhatsApp, e as fotos do anel de projetos da home, que giram umas por cima das outras. Nunca como decoração em cartão. **[vale]**
 - **Botões.** Principal: fundo `--ink`, texto `--bg`. Secundário: transparente com borda `--border`. Os dois com o mesmo tamanho e a mesma tipografia. O texto do botão diz o que acontece: "Conversar sobre estas peças", não "Enviar". **[vale]**
 - **Pontos de quebra**: 900 px e 600 px. Toda mudança visual é conferida em **320, 375 e 1280 px**, sem rolagem lateral.
