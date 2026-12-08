@@ -880,6 +880,20 @@
     /* o aviso de lista vazia mora dentro da grade: sem isto ele ocupa so a
        primeira coluna e fica encostado a esquerda em vez de centralizado */
     .decor-grid > .projetos-vazio { grid-column: 1 / -1; }
+    /* Itens decorativos e Linha Pet ainda sem pecas: o aviso de "em breve" e o
+       conteudo da pagina, entao aparece como texto principal, nao como nota.
+       O fio dourado acima do rotulo segue a regra do manual (dourado como fio). */
+    .decor-grid > .projetos-vazio { max-width: 760px; padding: 4.5rem 6vw 6rem; }
+    @media (max-width: 600px) { .decor-grid > .projetos-vazio { padding: 1.5rem 2vw 4rem; } }
+    .vazio-rotulo {
+      display: inline-block; padding-top: 1.1rem; border-top: 1px solid var(--gold);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.6rem;
+    }
+    .decor-grid > .projetos-vazio p {
+      font-style: normal; font-weight: 500; color: var(--ink-soft);
+      font-size: clamp(1.4rem, 1.05rem + 1.1vw, 1.9rem); line-height: 1.45; margin-bottom: 2.6rem;
+    }
     .decor-card { background: transparent; cursor: pointer; }
     .decor-img { width: 100%; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); overflow: hidden; }
     .decor-img svg { transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); }
@@ -3725,6 +3739,7 @@ function renderDecors() {
   if (!decors.length) {
     grade.innerHTML = `
       <div class="projetos-vazio">
+        <div class="vazio-rotulo">Em breve</div>
         <p>A primeira leva de itens decorativos está sendo feita no estúdio. São peças pequenas, de bancada, que pedem o mesmo cuidado das grandes e por isso levam o seu tempo. Em breve elas aparecem aqui.</p>
         <a class="btn-primary" href="/mobiliario">Ver mobiliário</a>
       </div>`;
@@ -3755,6 +3770,7 @@ function renderPetProducts() {
   if (!petProducts.length) {
     grade.innerHTML = `
       <div class="projetos-vazio">
+        <div class="vazio-rotulo">Em breve</div>
         <p>As primeiras peças autorais da Linha Pet estão sendo desenhadas e elaboradas no estúdio para compor o nosso portfólio. Em breve elas aparecem aqui.</p>
         <a class="btn-primary" href="/mobiliario">Ver mobiliário</a>
       </div>`;
